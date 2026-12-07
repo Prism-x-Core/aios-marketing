@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { DynamicIsland } from "@/components/DynamicIsland";
-import { Button } from "@/components/ui/button";
+import { MagneticButton } from "@/components/fx/MagneticButton";
 
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[75vh] max-w-3xl flex-col items-center justify-center px-4 text-center">
-      <p className="font-display text-7xl font-extrabold tracking-widest text-white drop-shadow-[0_0_24px_rgba(0,255,106,0.45)] sm:text-9xl">
-        4<span className="text-neon">0</span>4
+      <p className="animate-glitch font-display text-7xl font-medium tracking-widest text-white drop-shadow-[0_0_24px_rgba(0,255,106,0.45)] sm:text-9xl">
+        4<span className="accent-serif">0</span>4
       </p>
 
       <svg viewBox="0 0 320 40" className="my-6 w-64" fill="none" aria-hidden="true">
@@ -25,7 +25,7 @@ export default function NotFound() {
       </div>
 
       <Link href="/">
-        <Button size="lg">Back to home</Button>
+        <MagneticButton size="lg">Back to home</MagneticButton>
       </Link>
     </div>
   );

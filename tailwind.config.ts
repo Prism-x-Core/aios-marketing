@@ -29,9 +29,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["Orbitron", "sans-serif"],
-        sans: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        display: ["'Clash Display'", "'General Sans'", "system-ui", "sans-serif"],
+        serif: ["'Instrument Serif'", "Georgia", "serif"],
+        sans: ["'Satoshi'", "'Inter'", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
       },
       boxShadow: {
         neon: "0 0 24px rgba(0, 255, 106, 0.35), 0 0 60px rgba(34, 224, 122, 0.15)",
@@ -41,6 +42,21 @@ const config: Config = {
       borderRadius: {
         card: "16px",
         inner: "12px",
+      },
+      keyframes: {
+        shimmerSweep: {
+          "0%": { backgroundPosition: "200% 50%" },
+          "100%": { backgroundPosition: "-200% 50%" },
+        },
+        glitchFlicker: {
+          "0%, 92%, 100%": { opacity: "1", transform: "translate(0)" },
+          "94%": { opacity: "0.85", transform: "translate(-1px, 1px)" },
+          "96%": { opacity: "0.95", transform: "translate(1px, -1px)" },
+        },
+      },
+      animation: {
+        shimmer: "shimmerSweep 6s linear infinite",
+        glitch: "glitchFlicker 3.8s infinite",
       },
     },
   },

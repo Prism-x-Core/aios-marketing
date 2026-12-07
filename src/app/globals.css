@@ -7,24 +7,24 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #000000;
   color: #A3B3A8;
 }
 
 body {
-  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(11, 61, 31, 0.35), transparent 70%),
-    linear-gradient(180deg, #000000 0%, #050805 55%, #0A140D 100%);
+  background: #000000;
   min-height: 100vh;
   overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 @layer utilities {
   .glass-card {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(0, 255, 106, 0.2);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(0, 255, 106, 0.1);
   }
 
@@ -39,12 +39,42 @@ body {
 
   .dot-grid {
     background-image: radial-gradient(rgba(0, 255, 106, 0.22) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-size: 26px 26px;
     mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
   }
 
   .heading-display {
-    @apply font-display uppercase tracking-wider text-ink-heading;
+    @apply font-display font-medium tracking-[-0.02em] text-ink-heading;
+  }
+
+  .heading-hero {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+  }
+
+  .heading-section {
+    font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .accent-serif {
+    @apply font-serif italic font-normal text-neon;
+    text-shadow: 0 0 28px rgba(0, 255, 106, 0.45);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(110deg, #FFFFFF 20%, #00FF6A 48%, #FFFFFF 76%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerSweep 6s linear infinite;
+  }
+
+  .tech-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.15em] text-neon;
   }
 }
 

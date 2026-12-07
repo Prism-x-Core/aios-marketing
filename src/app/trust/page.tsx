@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { DynamicIsland } from "@/components/DynamicIsland";
 import { StatusBadge } from "@/components/ui/badge";
-import { ShieldAlert, Lock, EyeOff, OctagonX, Database, ScrollText, ChevronDown } from "lucide-react";
+import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
+import { SpotlightCard } from "@/components/fx/SpotlightCard";
+import { ScrambleText } from "@/components/fx/ScrambleText";
+import { SectionDivider } from "@/components/fx/CircuitLine";
+import { ShieldAlert, Lock, EyeOff, OctagonX, Database, ScrollText, Plus } from "lucide-react";
+import { MOTION_EASE } from "@/lib/motion";
 
 const SECURITY_FAQS = [
   {
@@ -32,28 +38,31 @@ export default function TrustPage() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-3xl space-y-4">
         <StatusBadge status="available" />
-        <h1 className="heading-display text-4xl font-extrabold sm:text-5xl">
-          Trust &amp; <span className="text-neon">Zero-Trust Safety</span>
-        </h1>
+        <SplitTextReveal
+          as="h1"
+          text="Trust & Zero-Trust Safety"
+          accentWord="Zero-Trust"
+          className="heading-hero text-4xl sm:text-6xl"
+        />
         <p className="text-base text-ink-body">
           OS automation is only useful if you can trust it with your workstation. AIOS enforces
           typed risk policies in TypeScript and hardware-level input guards in Rust.
         </p>
       </div>
 
-      {/* Zero-Trust Action Gates */}
       <section className="glass-card mt-14 grid gap-8 rounded-card p-6 sm:p-8 lg:grid-cols-2 lg:items-center">
         <div className="space-y-4">
           <ShieldAlert className="h-7 w-7 text-neon" />
-          <h2 className="heading-display text-2xl font-bold">Zero-Trust Action Gates</h2>
+          <h2 className="heading-display text-2xl font-medium">Zero-Trust Action Gates</h2>
           <p className="text-sm text-ink-body">
             Observe-only and benign local actions run automatically. Destructive commands, file
             writes outside your sandbox, closing unsaved windows, and security changes pause and
             present an explicit <strong className="text-white">Approve / Cancel</strong> card.
           </p>
-          <p className="font-mono text-xs text-neon">
-            Status: {confirmState === "pending" ? "Waiting for user decision (never auto-approves)" : confirmState.toUpperCase()}
-          </p>
+          <ScrambleText
+            text={`STATUS // ${confirmState === "pending" ? "AWAITING USER DECISION" : confirmState.toUpperCase()}`}
+            className="tech-label block"
+          />
         </div>
         <div className="rounded-inner border border-neon/25 bg-black/80 p-6">
           <DynamicIsland
@@ -85,9 +94,10 @@ export default function TrustPage() {
         </div>
       </section>
 
-      {/* 4 Core Safeguards */}
-      <section className="mt-12 grid gap-6 md:grid-cols-2">
-        <div className="glass-card-hover rounded-card p-6">
+      <SectionDivider />
+
+      <section className="mt-10 grid gap-6 md:grid-cols-2">
+        <SpotlightCard className="p-6">
           <EyeOff className="h-6 w-6 text-neon" />
           <h3 className="mt-4 text-lg font-bold text-white">Blocked Sensitive Surfaces</h3>
           <p className="mt-2 text-sm text-ink-body">
@@ -96,9 +106,9 @@ export default function TrustPage() {
             (<span className="font-mono text-white">chase.com, paypal.com, wellsfargo.com</span>) are
             hard-blocked from input injection and redacted from traces.
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="glass-card-hover rounded-card p-6">
+        <SpotlightCard className="p-6">
           <OctagonX className="h-6 w-6 text-neon" />
           <h3 className="mt-4 text-lg font-bold text-white">Human-Interrupt Yield &amp; Panic Kill</h3>
           <p className="mt-2 text-sm text-ink-body">
@@ -106,9 +116,9 @@ export default function TrustPage() {
             that the foreground HWND matches the active lease target. Moving your mouse or pressing
             the panic hotkey yields the lease immediately.
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="glass-card-hover rounded-card p-6">
+        <SpotlightCard className="p-6">
           <Database className="h-6 w-6 text-neon" />
           <h3 className="mt-4 text-lg font-bold text-white">Local Brain Vault</h3>
           <p className="mt-2 text-sm text-ink-body">
@@ -116,43 +126,55 @@ export default function TrustPage() {
             + FTS5 (<span className="font-mono text-white">AppData\Local\AIOS</span>) — never sold or
             used to train public models.
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="glass-card-hover rounded-card p-6">
+        <SpotlightCard className="p-6">
           <ScrollText className="h-6 w-6 text-neon" />
           <h3 className="mt-4 text-lg font-bold text-white">Immutable Audit Ledger</h3>
           <p className="mt-2 text-sm text-ink-body">
             Every proposed, confirmed, denied, or executed action is recorded with timestamps,
             risk tier, and hash-chained verification in your Audit Ledger.
           </p>
-        </div>
+        </SpotlightCard>
       </section>
 
-      {/* Security FAQ */}
       <section className="mt-16">
         <div className="mb-6 flex items-center gap-2">
           <Lock className="h-5 w-5 text-neon" />
-          <h2 className="heading-display text-2xl font-bold">Security FAQ</h2>
+          <h2 className="heading-display text-2xl font-medium">Security FAQ</h2>
         </div>
         <div className="space-y-3">
-          {SECURITY_FAQS.map((item, idx) => (
-            <div key={item.q} className="glass-card rounded-card">
-              <button
-                type="button"
-                aria-expanded={openFaq === idx}
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white"
-              >
-                {item.q}
-                <ChevronDown className={`h-4 w-4 text-neon transition ${openFaq === idx ? "rotate-180" : ""}`} />
-              </button>
-              {openFaq === idx && (
-                <div className="border-t border-white/10 px-6 py-4 text-sm text-ink-body">
-                  {item.a}
-                </div>
-              )}
-            </div>
-          ))}
+          {SECURITY_FAQS.map((item, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={item.q} className="glass-card overflow-hidden rounded-card">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setOpenFaq(open ? null : idx)}
+                  className="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white"
+                >
+                  {item.q}
+                  <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }}>
+                    <Plus className="h-4 w-4 text-neon" />
+                  </motion.span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: MOTION_EASE }}
+                      className="overflow-hidden border-t border-white/10"
+                    >
+                      <div className="px-6 py-4 text-sm text-ink-body">{item.a}</div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

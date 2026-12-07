@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { PRICING_TIERS } from "@/data/site-data";
 import { StatusBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { NeonRing } from "@/components/brand/CircuitMotifs";
+import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
+import { SpotlightCard } from "@/components/fx/SpotlightCard";
+import { MagneticButton } from "@/components/fx/MagneticButton";
+import { GlowRing } from "@/components/fx/GlowRing";
+import { ScrambleText } from "@/components/fx/ScrambleText";
 import { Check, Minus } from "lucide-react";
 
 const COMPARISON_ROWS = [
@@ -24,86 +28,108 @@ export default function PricingPage() {
   return (
     <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-neon">The Capability Ladder</p>
-        <h1 className="heading-display mt-2 text-4xl font-extrabold sm:text-5xl">
-          Capabilities &amp; Autonomy, Not Usage Anxiety
-        </h1>
+        <ScrambleText text="THE CAPABILITY LADDER" className="tech-label" />
+        <SplitTextReveal
+          as="h1"
+          text="Capabilities & Autonomy, Not Usage Anxiety"
+          accentWord="Autonomy,"
+          className="heading-hero mt-2 text-4xl sm:text-6xl"
+        />
         <p className="mt-4 text-base text-ink-body">
           You buy completed outcomes across your devices—never raw compute meters.
         </p>
 
-        <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-neon/30 bg-black p-1">
+        {/* Spring-animated toggle pill */}
+        <div className="mt-8 inline-flex items-center gap-1 rounded-full border border-neon/30 bg-black p-1">
           <button
             type="button"
             onClick={() => setYearly(false)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              !yearly ? "bg-neon text-black shadow-neon" : "text-ink-body hover:text-white"
-            }`}
+            className="relative rounded-full px-4 py-1.5 text-xs font-semibold text-white"
           >
-            Monthly
+            {!yearly && (
+              <motion.span
+                layoutId="pricing-pill"
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                className="absolute inset-0 rounded-full bg-neon shadow-neon"
+              />
+            )}
+            <span className={`relative z-10 ${!yearly ? "text-black" : "text-ink-body"}`}>Monthly</span>
           </button>
           <button
             type="button"
             onClick={() => setYearly(true)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              yearly ? "bg-neon text-black shadow-neon" : "text-ink-body hover:text-white"
-            }`}
+            className="relative rounded-full px-4 py-1.5 text-xs font-semibold text-white"
           >
-            Yearly (Save ~17%)
+            {yearly && (
+              <motion.span
+                layoutId="pricing-pill"
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                className="absolute inset-0 rounded-full bg-neon shadow-neon"
+              />
+            )}
+            <span className={`relative z-10 ${yearly ? "text-black" : "text-ink-body"}`}>Yearly (Save ~17%)</span>
           </button>
         </div>
       </div>
 
-      {/* 4 Pricing Cards */}
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {PRICING_TIERS.map((tier) => (
-          <div
-            key={tier.id}
-            className={`glass-card relative flex flex-col justify-between overflow-hidden rounded-card p-6 ${
-              tier.popular ? "border-neon shadow-neon-strong" : ""
-            }`}
-          >
-            {tier.popular && <NeonRing className="-right-20 -top-20 h-52 w-52 opacity-50" />}
-            <div className="relative z-10">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-bold text-white">{tier.name}</h2>
-                {tier.popular && <StatusBadge status="popular" />}
-                {!tier.popular && tier.badge && <StatusBadge status={tier.badge} />}
+        {PRICING_TIERS.map((tier) => {
+          const price = yearly ? tier.yearlyPrice : tier.monthlyPrice;
+          return (
+            <SpotlightCard
+              key={tier.id}
+              className={`flex flex-col justify-between p-6 ${tier.popular ? "border-neon shadow-neon-strong" : ""}`}
+            >
+              {tier.popular && <GlowRing className="-right-20 -top-20 h-52 w-52 opacity-50" />}
+              <div className="relative z-10">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-lg font-bold text-white">{tier.name}</h2>
+                  {tier.popular && <StatusBadge status="popular" />}
+                  {!tier.popular && tier.badge && <StatusBadge status={tier.badge} />}
+                </div>
+
+                <div className="mt-4 flex items-baseline gap-1 overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={price}
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -20, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="font-display text-4xl font-semibold text-white tabular-nums"
+                    >
+                      {price}
+                    </motion.span>
+                  </AnimatePresence>
+                  <span className="text-xs text-ink-muted">
+                    {tier.id === "team" ? "/ seat / mo" : "/ mo"}
+                  </span>
+                </div>
+
+                <p className="mt-3 text-sm text-ink-body">{tier.description}</p>
+
+                <ul className="mt-6 space-y-2.5 text-xs text-ink-body">
+                  {tier.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-extrabold text-white">
-                  {yearly ? tier.yearlyPrice : tier.monthlyPrice}
-                </span>
-                <span className="text-xs text-ink-muted">
-                  {tier.id === "team" ? "/ seat / mo" : "/ mo"}
-                </span>
-              </div>
-
-              <p className="mt-3 text-sm text-ink-body">{tier.description}</p>
-
-              <ul className="mt-6 space-y-2.5 text-xs text-ink-body">
-                {tier.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <Link href={tier.ctaHref} className="relative z-10 mt-8 block">
-              <Button variant={tier.popular ? "primary" : "secondary"} className="w-full">
-                {tier.cta}
-              </Button>
-            </Link>
-          </div>
-        ))}
+              <Link href={tier.ctaHref} className="relative z-10 mt-8 block">
+                <MagneticButton variant={tier.popular ? "primary" : "secondary"} className="w-full">
+                  {tier.cta}
+                </MagneticButton>
+              </Link>
+            </SpotlightCard>
+          );
+        })}
       </div>
 
-      {/* Feature Comparison Table */}
       <section className="glass-card mt-20 overflow-x-auto rounded-card p-6">
-        <h2 className="heading-display mb-6 text-xl font-bold">Full Feature Comparison</h2>
+        <h2 className="heading-display mb-6 text-xl font-medium">Full Feature Comparison</h2>
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-white/10 font-mono text-xs text-neon">

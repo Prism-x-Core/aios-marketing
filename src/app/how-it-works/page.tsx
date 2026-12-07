@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { CASCADE_TIERS } from "@/data/site-data";
 import { StatusBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { CircuitTraces } from "@/components/brand/CircuitMotifs";
+import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
+import { SpotlightCard } from "@/components/fx/SpotlightCard";
+import { CircuitLine } from "@/components/fx/CircuitLine";
+import { ScrambleText } from "@/components/fx/ScrambleText";
+import { MagneticButton } from "@/components/fx/MagneticButton";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata = {
@@ -15,9 +18,12 @@ export default function HowItWorksPage() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-3xl space-y-4">
         <StatusBadge status="available" />
-        <h1 className="heading-display text-4xl font-extrabold sm:text-5xl">
-          How It Works: <span className="text-neon">Fast &amp; Honest</span>
-        </h1>
+        <SplitTextReveal
+          as="h1"
+          text="How It Works: Fast & Honest"
+          accentWord="Honest"
+          className="heading-hero text-4xl sm:text-6xl"
+        />
         <p className="text-base text-ink-body">
           Most computer-use agents take a screenshot on every click and guess pixel coordinates.
           AIOS climbs a 5-tier cascade—only paying cloud or vision latency when lower tiers cannot
@@ -25,45 +31,46 @@ export default function HowItWorksPage() {
         </p>
       </div>
 
-      <CircuitTraces className="my-10 opacity-70" />
+      <CircuitLine className="my-10 opacity-75" />
 
       <div className="space-y-6">
         {CASCADE_TIERS.map((tier) => (
-          <div key={tier.tier} className="glass-card-hover grid gap-6 rounded-card p-6 lg:grid-cols-3 lg:items-center">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="rounded-full bg-neon px-2.5 py-0.5 font-bold text-black">
-                  TIER {tier.tier}
-                </span>
-                <span className="text-neon">{tier.latency}</span>
-                <span className="text-ink-muted">{tier.cost}</span>
+          <SpotlightCard key={tier.tier} className="p-6">
+            <div className="grid gap-6 lg:grid-cols-3 lg:items-center">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3 font-mono text-xs">
+                  <span className="rounded-full bg-neon px-2.5 py-0.5 font-bold text-black">
+                    <ScrambleText text={`TIER ${tier.tier}`} />
+                  </span>
+                  <span className="text-neon">{tier.latency}</span>
+                  <span className="text-ink-muted">{tier.cost}</span>
+                </div>
+                <h2 className="heading-display text-xl font-medium">{tier.name}</h2>
               </div>
-              <h2 className="heading-display text-xl font-bold">{tier.name}</h2>
-            </div>
 
-            <div className="space-y-2 text-sm text-ink-body">
-              <p className="text-white">{tier.summary}</p>
-              <p className="text-xs text-ink-muted">{tier.details}</p>
-            </div>
+              <div className="space-y-2 text-sm text-ink-body">
+                <p className="text-white">{tier.summary}</p>
+                <p className="text-xs text-ink-muted">{tier.details}</p>
+              </div>
 
-            <div className="flex flex-wrap gap-2">
-              {tier.examples.map((ex) => (
-                <span
-                  key={ex}
-                  className="rounded-full border border-neon/30 bg-black/70 px-3 py-1 font-mono text-[11px] text-neon"
-                >
-                  {ex}
-                </span>
-              ))}
+              <div className="flex flex-wrap gap-2">
+                {tier.examples.map((ex) => (
+                  <span
+                    key={ex}
+                    className="rounded-full border border-neon/30 bg-black/70 px-3 py-1 font-mono text-[11px] text-neon"
+                  >
+                    {ex}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </SpotlightCard>
         ))}
       </div>
 
-      {/* Example Intent Walkthrough */}
       <section className="glass-card mt-16 rounded-card p-8">
-        <p className="font-mono text-xs text-neon">END-TO-END WALKTHROUGH</p>
-        <h2 className="heading-display mt-2 text-2xl font-bold">
+        <ScrambleText text="END-TO-END WALKTHROUGH" className="tech-label" />
+        <h2 className="heading-display mt-2 text-2xl font-medium">
           Intent: &quot;Open Notepad, type my standup summary, and save note.txt&quot;
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-4">
@@ -85,9 +92,9 @@ export default function HowItWorksPage() {
             When something cannot be verified, AIOS reports <span className="font-mono text-white">&quot;unverified&quot;</span> honestly.
           </p>
           <Link href="/download">
-            <Button>
+            <MagneticButton>
               Download Windows Alpha <ArrowRight className="h-4 w-4" />
-            </Button>
+            </MagneticButton>
           </Link>
         </div>
       </section>
