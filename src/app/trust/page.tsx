@@ -27,9 +27,9 @@ import { MOTION_EASE } from "@/lib/motion";
 
 const TRUST_PILLARS = [
   { icon: ShieldCheck, label: "TRUST GATE", value: "Approve / Cancel on Risk", border: "border-l-amber-400/80", color: "text-amber-300" },
-  { icon: EyeOff, label: "SURFACE GUARD", value: "Passwords & Banking Blocked", border: "border-l-sky-400/80", color: "text-sky-300" },
-  { icon: OctagonX, label: "PANIC KILL", value: "Instant Human-Interrupt Yield", border: "border-l-rose-400/80", color: "text-rose-300" },
-  { icon: Database, label: "LOCAL VAULT", value: "SQLite WAL + EV-U01 Redaction", border: "border-l-neon", color: "text-neon" },
+  { icon: EyeOff, label: "SURFACE GUARD", value: "Sensitive Apps Blocked", border: "border-l-sky-400/80", color: "text-sky-300" },
+  { icon: OctagonX, label: "PANIC KILL", value: "Instant Interrupt Yield", border: "border-l-rose-400/80", color: "text-rose-300" },
+  { icon: Database, label: "LOCAL VAULT", value: "SQLite + EV-U01 Redact", border: "border-l-neon", color: "text-neon" },
 ];
 
 const SECURITY_FAQS = [
@@ -81,13 +81,13 @@ export default function TrustPage() {
         </p>
       </div>
 
-      {/* Trust Pillars Strip */}
-      <RevealGroup className="relative z-10 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Trust Pillars Strip — equal height & aligned */}
+      <RevealGroup className="relative z-10 mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TRUST_PILLARS.map((p) => (
-          <RevealItem key={p.label}>
-            <div className={`glass-card flex items-center gap-3 rounded-card border-l-2 ${p.border} px-5 py-4`}>
+          <RevealItem key={p.label} className="h-full">
+            <div className={`glass-card flex h-full items-center gap-3 rounded-card border-l-2 ${p.border} px-5 py-4`}>
               <p.icon className={`h-5 w-5 shrink-0 ${p.color}`} />
-              <div>
+              <div className="min-w-0">
                 <p className={`font-mono text-xs ${p.color}`}>{p.label}</p>
                 <p className="mt-0.5 text-sm font-semibold text-white">{p.value}</p>
               </div>
@@ -148,64 +148,73 @@ export default function TrustPage() {
 
       <CircuitLine className="my-10 opacity-70" />
 
-      <RevealGroup className="grid gap-6 md:grid-cols-2">
-        <RevealItem>
+      {/* 4 Guardrail Cards — equal height & aligned */}
+      <RevealGroup className="grid items-stretch gap-6 md:grid-cols-2">
+        <RevealItem className="h-full">
           <SpotlightCard className="h-full border-l-2 border-l-sky-400/80 p-6" tilt3d>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-sky-300">SURFACE GUARD</span>
-              <EyeOff className="h-5 w-5 text-sky-300" />
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-sky-300">SURFACE GUARD</span>
+                <EyeOff className="h-5 w-5 text-sky-300" />
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-white">Blocked Sensitive Surfaces</h3>
+              <p className="mt-2 flex-1 text-sm text-ink-body">
+                Password managers (<span className="font-mono text-white">1Password, Bitwarden, KeePass</span>),
+                Incognito/InPrivate windows, Windows Security credential prompts, and banking domains
+                (<span className="font-mono text-white">chase.com, paypal.com, wellsfargo.com</span>) are
+                hard-blocked from input injection and redacted from traces.
+              </p>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-white">Blocked Sensitive Surfaces</h3>
-            <p className="mt-2 text-sm text-ink-body">
-              Password managers (<span className="font-mono text-white">1Password, Bitwarden, KeePass</span>),
-              Incognito/InPrivate windows, Windows Security credential prompts, and banking domains
-              (<span className="font-mono text-white">chase.com, paypal.com, wellsfargo.com</span>) are
-              hard-blocked from input injection and redacted from traces.
-            </p>
           </SpotlightCard>
         </RevealItem>
 
-        <RevealItem>
+        <RevealItem className="h-full">
           <SpotlightCard className="h-full border-l-2 border-l-rose-400/80 p-6" tilt3d>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-rose-300">LEASE CONTROL</span>
-              <OctagonX className="h-5 w-5 text-rose-300" />
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-rose-300">LEASE CONTROL</span>
+                <OctagonX className="h-5 w-5 text-rose-300" />
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-white">Human-Interrupt Yield &amp; Panic Kill</h3>
+              <p className="mt-2 flex-1 text-sm text-ink-body">
+                Before every <span className="font-mono text-white">SendInput</span> call, Rust re-checks
+                that the foreground HWND matches the active lease target. Moving your mouse or pressing
+                the panic hotkey yields the lease immediately.
+              </p>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-white">Human-Interrupt Yield &amp; Panic Kill</h3>
-            <p className="mt-2 text-sm text-ink-body">
-              Before every <span className="font-mono text-white">SendInput</span> call, Rust re-checks
-              that the foreground HWND matches the active lease target. Moving your mouse or pressing
-              the panic hotkey yields the lease immediately.
-            </p>
           </SpotlightCard>
         </RevealItem>
 
-        <RevealItem>
+        <RevealItem className="h-full">
           <SpotlightCard className="h-full border-l-2 border-l-neon p-6" tilt3d>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-neon">LOCAL VAULT</span>
-              <Database className="h-5 w-5 text-neon" />
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-neon">LOCAL VAULT</span>
+                <Database className="h-5 w-5 text-neon" />
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-white">Local Brain Vault</h3>
+              <p className="mt-2 flex-1 text-sm text-ink-body">
+                Your personal facts, execution patterns, and memory graph live on your PC in SQLite WAL
+                + FTS5 (<span className="font-mono text-white">AppData\Local\AIOS</span>) — never sold or
+                used to train public models.
+              </p>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-white">Local Brain Vault</h3>
-            <p className="mt-2 text-sm text-ink-body">
-              Your personal facts, execution patterns, and memory graph live on your PC in SQLite WAL
-              + FTS5 (<span className="font-mono text-white">AppData\Local\AIOS</span>) — never sold or
-              used to train public models.
-            </p>
           </SpotlightCard>
         </RevealItem>
 
-        <RevealItem>
+        <RevealItem className="h-full">
           <SpotlightCard className="h-full border-l-2 border-l-amber-400/80 p-6" tilt3d>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-amber-300">AUDIT LEDGER</span>
-              <ScrollText className="h-5 w-5 text-amber-300" />
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-amber-300">AUDIT LEDGER</span>
+                <ScrollText className="h-5 w-5 text-amber-300" />
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-white">Immutable Audit Ledger</h3>
+              <p className="mt-2 flex-1 text-sm text-ink-body">
+                Every proposed, confirmed, denied, or executed action is recorded with timestamps,
+                risk tier, and hash-chained verification in your Audit Ledger.
+              </p>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-white">Immutable Audit Ledger</h3>
-            <p className="mt-2 text-sm text-ink-body">
-              Every proposed, confirmed, denied, or executed action is recorded with timestamps,
-              risk tier, and hash-chained verification in your Audit Ledger.
-            </p>
           </SpotlightCard>
         </RevealItem>
       </RevealGroup>

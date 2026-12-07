@@ -17,7 +17,7 @@ export const metadata = {
 const HIGHLIGHTS = [
   { icon: Zap, label: "TIER 0 FAST PATH", value: "< 5 ms · 0 LLM Calls", border: "border-l-neon", color: "text-neon" },
   { icon: Cpu, label: "NATIVE ACCESSIBILITY", value: "Rust UIA Ghost Fingers", border: "border-l-sky-400/80", color: "text-sky-300" },
-  { icon: Eye, label: "CONDITIONAL VISION", value: "Set-of-Mark Only When Needed", border: "border-l-amber-400/80", color: "text-amber-300" },
+  { icon: Eye, label: "CONDITIONAL VISION", value: "Set-of-Mark Fallback", border: "border-l-amber-400/80", color: "text-amber-300" },
   { icon: ShieldCheck, label: "ORACLE GATE", value: "Two-Phase Verification", border: "border-l-emerald-400/80", color: "text-emerald-300" },
 ];
 
@@ -57,13 +57,13 @@ export default function HowItWorksPage() {
         </p>
       </div>
 
-      {/* Summary Strip */}
-      <RevealGroup className="relative z-10 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Summary Strip — equal height & aligned */}
+      <RevealGroup className="relative z-10 mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {HIGHLIGHTS.map((h) => (
-          <RevealItem key={h.label}>
-            <div className={`glass-card flex items-center gap-3 rounded-card border-l-2 ${h.border} px-5 py-4`}>
+          <RevealItem key={h.label} className="h-full">
+            <div className={`glass-card flex h-full items-center gap-3 rounded-card border-l-2 ${h.border} px-5 py-4`}>
               <h.icon className={`h-5 w-5 shrink-0 ${h.color}`} />
-              <div>
+              <div className="min-w-0">
                 <p className={`font-mono text-xs ${h.color}`}>{h.label}</p>
                 <p className="mt-0.5 text-sm font-semibold text-white">{h.value}</p>
               </div>
@@ -74,14 +74,14 @@ export default function HowItWorksPage() {
 
       <CircuitLine className="my-10 opacity-75" />
 
-      {/* 5-Tier Cascade Cards */}
+      {/* 5-Tier Cascade Cards — uniform height & grid rhythm */}
       <RevealGroup className="space-y-5">
         {CASCADE_TIERS.map((tier, idx) => {
           const theme = TIER_THEMES[idx % TIER_THEMES.length];
           return (
             <RevealItem key={tier.tier}>
-              <SpotlightCard className={`border-l-2 ${theme.border} p-6 sm:p-7`} cursorLabel="Inspect">
-                <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <SpotlightCard className={`border-l-2 ${theme.border} p-6 sm:p-7 lg:min-h-[168px]`} cursorLabel="Inspect">
+                <div className="grid h-full gap-6 lg:grid-cols-12 lg:items-center">
                   <div className="space-y-3 lg:col-span-4">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                       <span className={`rounded-full px-3 py-1 font-bold ${theme.pill}`}>
@@ -123,14 +123,14 @@ export default function HowItWorksPage() {
 
       <SectionDivider className="my-12" />
 
-      {/* End-to-End Walkthrough */}
+      {/* End-to-End Walkthrough — equal height step cards */}
       <section className="glass-card rounded-card p-6 sm:p-8">
         <ScrambleText text="END-TO-END WALKTHROUGH" className="tech-label" />
         <p className="mt-2 font-mono text-base text-white sm:text-lg">
           Intent: &ldquo;Open Notepad, type my standup summary, and save note.txt&rdquo;
         </p>
 
-        <RevealGroup className="relative mt-8 grid gap-4 lg:grid-cols-4">
+        <RevealGroup className="relative mt-8 grid items-stretch gap-4 lg:grid-cols-4">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-8 right-8 top-7 hidden h-px bg-gradient-to-r from-neon/20 via-sky-400/50 to-neon/20 lg:block"
@@ -142,14 +142,14 @@ export default function HowItWorksPage() {
             { num: "04", step: "Verify (Tier 4)", border: "border-l-emerald-400/80", color: "text-emerald-300", text: "WinEvent settle + file_exists oracle confirm note.txt in sandbox before saying Done." },
           ].map((item) => (
             <RevealItem key={item.step} className="relative z-10 h-full">
-              <div className={`flex h-full items-start gap-3 rounded-inner border border-white/10 border-l-2 ${item.border} bg-black/85 p-5 lg:block`}>
-                <div className="flex items-center gap-2 lg:mb-3">
-                  <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black font-mono text-xs font-bold ${item.color}`}>
-                    {item.num}
-                  </span>
-                  <CheckCircle2 className={`hidden h-4 w-4 lg:inline-block ${item.color}`} />
-                </div>
+              <div className={`flex h-full flex-col justify-between rounded-inner border border-white/10 border-l-2 ${item.border} bg-black/85 p-5`}>
                 <div>
+                  <div className="mb-3 flex items-center gap-2">
+                    <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black font-mono text-xs font-bold ${item.color}`}>
+                      {item.num}
+                    </span>
+                    <CheckCircle2 className={`h-4 w-4 ${item.color}`} />
+                  </div>
                   <p className="font-mono text-xs font-bold uppercase tracking-wider text-white">
                     {item.step}
                   </p>

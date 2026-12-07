@@ -11,7 +11,7 @@ import { GlowRing } from "@/components/fx/GlowRing";
 import { CircuitLine, SectionDivider } from "@/components/fx/CircuitLine";
 import { RevealGroup, RevealItem } from "@/components/fx/RevealGroup";
 import { StatusBadge } from "@/components/ui/badge";
-import { Search, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 
 const CATEGORIES = ["All", "Product", "Safety", "Engineering", "Architecture"] as const;
 
@@ -69,18 +69,27 @@ export default function BlogPage() {
         <StatusBadge status="available" />
       </div>
 
-      <div className="relative z-10 mt-6 max-w-2xl space-y-3">
-        <ScrambleText text="PRISM ENGINEERING & PRODUCT" className="tech-label" />
-        <SplitTextReveal
-          as="h1"
-          text="Engineering Journal"
-          accentWord="Journal"
-          className="heading-hero"
-        />
-        <p className="text-base text-ink-body">
-          Deep dives into sub-5ms OS actuation, Rust UI Automation, local memory graphs, and
-          Zero-Trust desktop guardrails.
-        </p>
+      <div className="relative z-10 mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="max-w-2xl space-y-3">
+          <ScrambleText text="PRISM ENGINEERING & PRODUCT" className="tech-label" />
+          <SplitTextReveal
+            as="h1"
+            text="Engineering Journal"
+            accentWord="Journal"
+            className="heading-hero"
+          />
+          <p className="text-base text-ink-body">
+            Deep dives into sub-5ms OS actuation, Rust UI Automation, local memory graphs, and
+            Zero-Trust desktop guardrails.
+          </p>
+        </div>
+
+        <div className="glass-card flex items-center gap-3 self-start rounded-card border-l-2 border-l-sky-400/80 px-4 py-3 md:self-end">
+          <BookOpen className="h-4 w-4 text-sky-300" />
+          <span className="font-mono text-xs text-white">
+            {BLOG_POSTS.length} Deep Dives · Architecture &amp; Safety
+          </span>
+        </div>
       </div>
 
       {/* Featured Post */}
@@ -113,7 +122,7 @@ export default function BlogPage() {
       <CircuitLine className="my-8 opacity-65" />
 
       {/* Filter Pills + Search */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="glass-card flex flex-col justify-between gap-4 rounded-card p-4 sm:flex-row sm:items-center">
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
@@ -123,7 +132,7 @@ export default function BlogPage() {
               className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                 category === c
                   ? "border-neon bg-neon font-semibold text-black shadow-neon"
-                  : "border-white/15 text-ink-body hover:border-neon/40 hover:text-white"
+                  : "border-white/15 bg-black/50 text-ink-body hover:border-neon/40 hover:text-white"
               }`}
             >
               {c}
@@ -131,7 +140,7 @@ export default function BlogPage() {
           ))}
         </div>
 
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <input
             type="search"
@@ -144,7 +153,7 @@ export default function BlogPage() {
         </div>
       </div>
 
-      {/* 3-Column Grid */}
+      {/* 3-Column Grid — equal height, aligned title/excerpt/footer */}
       <div ref={gridRef} tabIndex={-1} className="mt-8 outline-none">
         {paginated.length === 0 && !featuredMatches ? (
           <div className="glass-card rounded-card p-10 text-center">
@@ -162,23 +171,25 @@ export default function BlogPage() {
             {paginated.map((post) => {
               const catStyle = CAT_STYLES[post.category] || CAT_STYLES.Product;
               return (
-                <RevealItem key={post.slug} className="h-full">
-                  <Link href={`/blog/${post.slug}`} className="block h-full">
-                    <SpotlightCard className={`h-full border-l-2 ${catStyle.border} p-6`} cursorLabel="Read" tilt3d>
-                      <div className="flex h-full flex-col justify-between">
-                        <div>
-                          <div className="flex items-center justify-between gap-2 font-mono text-xs">
-                            <span className={`rounded-full border px-2.5 py-0.5 ${catStyle.pill}`}>
-                              {post.category}
-                            </span>
-                            <span className="text-ink-muted">{post.readTime}</span>
-                          </div>
-                          <h3 className="mt-3 text-lg font-bold text-white">{post.title}</h3>
-                          <p className="mt-2 text-sm text-ink-body">{post.excerpt}</p>
+                <RevealItem key={post.slug} className="flex h-full">
+                  <Link href={`/blog/${post.slug}`} className="flex h-full w-full flex-col">
+                    <SpotlightCard className={`flex-1 border-l-2 ${catStyle.border} p-6`} cursorLabel="Read" tilt3d>
+                      <div className="flex h-full flex-col">
+                        <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                          <span className={`rounded-full border px-2.5 py-0.5 ${catStyle.pill}`}>
+                            {post.category}
+                          </span>
+                          <span className="text-ink-muted">{post.readTime}</span>
                         </div>
+                        <h3 className="mt-4 min-h-[56px] text-lg font-bold leading-snug text-white">
+                          {post.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-3 flex-1 text-sm text-ink-body">
+                          {post.excerpt}
+                        </p>
                         <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-xs text-ink-muted">
                           <span>{post.author.name}</span>
-                          <span>{post.date}</span>
+                          <span className="text-neon">{post.date}</span>
                         </div>
                       </div>
                     </SpotlightCard>
