@@ -1,0 +1,96 @@
+import Link from "next/link";
+import { CASCADE_TIERS } from "@/data/site-data";
+import { StatusBadge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { CircuitTraces } from "@/components/brand/CircuitMotifs";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+
+export const metadata = {
+  title: "How It Works — 5-Tier Verified Cascade",
+  description: "Explore how AIOS routes OS intents from sub-5ms deterministic actions to UI Automation, conditional Vision, and two-phase verification.",
+};
+
+export default function HowItWorksPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="max-w-3xl space-y-4">
+        <StatusBadge status="available" />
+        <h1 className="heading-display text-4xl font-extrabold sm:text-5xl">
+          How It Works: <span className="text-neon">Fast &amp; Honest</span>
+        </h1>
+        <p className="text-base text-ink-body">
+          Most computer-use agents take a screenshot on every click and guess pixel coordinates.
+          AIOS climbs a 5-tier cascade—only paying cloud or vision latency when lower tiers cannot
+          resolve the target.
+        </p>
+      </div>
+
+      <CircuitTraces className="my-10 opacity-70" />
+
+      <div className="space-y-6">
+        {CASCADE_TIERS.map((tier) => (
+          <div key={tier.tier} className="glass-card-hover grid gap-6 rounded-card p-6 lg:grid-cols-3 lg:items-center">
+            <div className="space-y-2">
+              <div className="flex items-center gap-3 font-mono text-xs">
+                <span className="rounded-full bg-neon px-2.5 py-0.5 font-bold text-black">
+                  TIER {tier.tier}
+                </span>
+                <span className="text-neon">{tier.latency}</span>
+                <span className="text-ink-muted">{tier.cost}</span>
+              </div>
+              <h2 className="heading-display text-xl font-bold">{tier.name}</h2>
+            </div>
+
+            <div className="space-y-2 text-sm text-ink-body">
+              <p className="text-white">{tier.summary}</p>
+              <p className="text-xs text-ink-muted">{tier.details}</p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {tier.examples.map((ex) => (
+                <span
+                  key={ex}
+                  className="rounded-full border border-neon/30 bg-black/70 px-3 py-1 font-mono text-[11px] text-neon"
+                >
+                  {ex}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Example Intent Walkthrough */}
+      <section className="glass-card mt-16 rounded-card p-8">
+        <p className="font-mono text-xs text-neon">END-TO-END WALKTHROUGH</p>
+        <h2 className="heading-display mt-2 text-2xl font-bold">
+          Intent: &quot;Open Notepad, type my standup summary, and save note.txt&quot;
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-4">
+          {[
+            { step: "1. Plan", text: "/ai/control-plan returns a 3-step DesktopStepContract plan in 1 LLM call." },
+            { step: "2. Launch (Tier 0)", text: "App Catalog matches notepad.exe; focuses existing HWND or launches cleanly." },
+            { step: "3. Act (Tier 2)", text: "Rust UIA types text and invokes 'Save' via AutomationId inside active lease." },
+            { step: "4. Verify (Tier 4)", text: "WinEvent settle + file_exists oracle confirm note.txt in sandbox before saying Done." },
+          ].map((item) => (
+            <div key={item.step} className="rounded-inner border border-white/10 bg-black/70 p-4">
+              <CheckCircle2 className="mb-2 h-4 w-4 text-neon" />
+              <p className="font-mono text-xs font-bold text-white">{item.step}</p>
+              <p className="mt-1.5 text-xs text-ink-body">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <p className="text-sm text-ink-body">
+            When something cannot be verified, AIOS reports <span className="font-mono text-white">&quot;unverified&quot;</span> honestly.
+          </p>
+          <Link href="/download">
+            <Button>
+              Download Windows Alpha <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

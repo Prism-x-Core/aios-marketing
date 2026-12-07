@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { GlassXWatermark } from "@/components/brand/CircuitMotifs";
+
+export const metadata = {
+  title: "About Prism",
+  description: "The mission, engineering principles, and team building AIOS — the post-chatbot operating layer.",
+};
+
+const PRINCIPLES = [
+  { title: "Action over advice", desc: "Software should finish the workflow, not hand you a paragraph of instructions." },
+  { title: "Local-first", desc: "Your personal context, facts, and execution traces belong on your hardware." },
+  { title: "Verified, not guessed", desc: "Every OS mutation is checked against a real predicate before claiming completion." },
+  { title: "Human in control", desc: "Risky actions pause for confirmation; moving your mouse yields control immediately." },
+];
+
+const TEAM = [
+  { name: "Faizan B.", role: "Founder & Systems Architect", initials: "FB" },
+  { name: "Amina K.", role: "Security & Zero-Trust Lead", initials: "AK" },
+  { name: "Devon R.", role: "Desktop & Rust UIA Engineer", initials: "DR" },
+  { name: "Sora T.", role: "Ambient HUD & Motion Designer", initials: "ST" },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <GlassXWatermark className="right-0 top-12 h-72 w-72" />
+
+      <div className="relative z-10 max-w-3xl space-y-5">
+        <p className="font-mono text-xs uppercase tracking-widest text-neon">About Prism</p>
+        <h1 className="heading-display text-4xl font-extrabold sm:text-5xl">
+          Building the <span className="text-neon">Post-Chatbot</span> Operating Layer
+        </h1>
+        <p className="text-base text-ink-body">
+          We started Prism because copying answers out of browser chat windows felt like a
+          temporary detour. Real personal computing needs an ambient layer that sees your workspace,
+          respects your privacy, and operates your tools with verifiable safety.
+        </p>
+      </div>
+
+      <section className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {PRINCIPLES.map((p) => (
+          <div key={p.title} className="glass-card-hover rounded-card p-6">
+            <h2 className="text-base font-bold text-neon">{p.title}</h2>
+            <p className="mt-2 text-sm text-ink-body">{p.desc}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mt-20">
+        <h2 className="heading-display text-2xl font-bold">Core Team</h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {TEAM.map((m) => (
+            <div key={m.name} className="glass-card rounded-card p-6 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-neon bg-surface-deep/50 font-display text-lg font-bold text-white shadow-neon">
+                {m.initials}
+              </div>
+              <h3 className="mt-4 text-base font-bold text-white">{m.name}</h3>
+              <p className="mt-1 font-mono text-xs text-ink-body">{m.role}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="glass-card mt-20 flex flex-col items-start justify-between gap-6 rounded-card p-8 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="heading-display text-xl font-bold">Join us at Prism</h2>
+          <p className="mt-1 text-sm text-ink-body">
+            Looking for Rust Win32/macOS systems engineers and ambient UI builders.
+          </p>
+        </div>
+        <Link href="/contact">
+          <Button>Get in touch</Button>
+        </Link>
+      </section>
+    </div>
+  );
+}
