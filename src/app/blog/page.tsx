@@ -15,11 +15,11 @@ import { Search, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, BookOpen } fr
 
 const CATEGORIES = ["All", "Product", "Safety", "Engineering", "Architecture"] as const;
 
-const CAT_STYLES: Record<string, { border: string; pill: string }> = {
-  Product: { border: "border-l-neon", pill: "border-neon/35 bg-surface-deep/50 text-neon" },
-  Safety: { border: "border-l-amber-400/80", pill: "border-amber-400/35 bg-amber-950/40 text-amber-300" },
-  Engineering: { border: "border-l-sky-400/80", pill: "border-sky-400/35 bg-sky-950/40 text-sky-300" },
-  Architecture: { border: "border-l-emerald-400/80", pill: "border-emerald-400/35 bg-emerald-950/40 text-emerald-300" },
+const CAT_STYLES: Record<string, { accent: "neon" | "amber" | "sky" | "emerald"; border: string; pill: string }> = {
+  Product: { accent: "neon", border: "border-l-neon", pill: "border-neon/35 bg-surface-deep/50 text-neon" },
+  Safety: { accent: "amber", border: "border-l-amber-400/80", pill: "border-amber-400/35 bg-amber-950/40 text-amber-300" },
+  Engineering: { accent: "sky", border: "border-l-sky-400/80", pill: "border-sky-400/35 bg-sky-950/40 text-sky-300" },
+  Architecture: { accent: "emerald", border: "border-l-emerald-400/80", pill: "border-emerald-400/35 bg-emerald-950/40 text-emerald-300" },
 };
 
 export default function BlogPage() {
@@ -173,7 +173,7 @@ export default function BlogPage() {
               return (
                 <RevealItem key={post.slug} className="flex h-full">
                   <Link href={`/blog/${post.slug}`} className="flex h-full w-full flex-col">
-                    <SpotlightCard className={`flex-1 border-l-2 ${catStyle.border} p-6`} cursorLabel="Read" tilt3d>
+                    <SpotlightCard accent={catStyle.accent} className={`flex-1 border-l-2 ${catStyle.border} p-6`} cursorLabel="Read" tilt3d>
                       <div className="flex h-full flex-col">
                         <div className="flex items-center justify-between gap-2 font-mono text-xs">
                           <span className={`rounded-full border px-2.5 py-0.5 ${catStyle.pill}`}>

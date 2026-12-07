@@ -31,7 +31,7 @@ export default function HomePage() {
 
         <RevealGroup className="grid gap-6 md:grid-cols-3">
           <RevealItem className="h-full">
-            <SpotlightCard className="h-full border-l-2 border-l-neon p-6" cursorLabel="View" tilt3d>
+            <SpotlightCard accent="neon" className="h-full border-l-2 border-l-neon p-6" cursorLabel="View" tilt3d>
               <p className="text-sm text-ink-muted line-through">Chatbots give advice</p>
               <h3 className="mt-2 text-lg font-bold text-neon">AIOS takes action.</h3>
               <p className="mt-3 text-sm text-ink-body">
@@ -42,7 +42,7 @@ export default function HomePage() {
           </RevealItem>
 
           <RevealItem className="h-full">
-            <SpotlightCard className="h-full border-l-2 border-l-amber-400/80 p-6" cursorLabel="View" tilt3d>
+            <SpotlightCard accent="amber" className="h-full border-l-2 border-l-amber-400/80 p-6" cursorLabel="View" tilt3d>
               <div className="mb-2">
                 <StatusBadge status="in-dev" />
               </div>
@@ -56,7 +56,7 @@ export default function HomePage() {
           </RevealItem>
 
           <RevealItem className="h-full">
-            <SpotlightCard className="h-full border-l-2 border-l-sky-400/80 p-6" cursorLabel="View" tilt3d>
+            <SpotlightCard accent="sky" className="h-full border-l-2 border-l-sky-400/80 p-6" cursorLabel="View" tilt3d>
               <p className="text-sm text-ink-muted line-through">Cloud AI forgets &amp; meters usage</p>
               <h3 className="mt-2 text-lg font-bold text-sky-300">AIOS is local-first &amp; outcome-priced.</h3>
               <p className="mt-3 text-sm text-ink-body">
@@ -87,6 +87,7 @@ export default function HomePage() {
 
         <RevealGroup className="grid gap-4 lg:grid-cols-5">
           {CASCADE_TIERS.map((t, idx) => {
+            const accents = ["neon", "sky", "neon", "amber", "emerald"] as const;
             const borders = [
               "border-l-neon",
               "border-l-sky-400/80",
@@ -96,7 +97,7 @@ export default function HomePage() {
             ];
             return (
               <RevealItem key={t.tier} className="h-full">
-                <SpotlightCard className={`flex h-full flex-col justify-between border-l-2 ${borders[idx % borders.length]} p-5`} cursorLabel="View">
+                <SpotlightCard accent={accents[idx % accents.length]} className={`flex h-full flex-col justify-between border-l-2 ${borders[idx % borders.length]} p-5`} cursorLabel="View">
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs">
                       <ScrambleText text={`TIER ${t.tier}`} className="text-neon" />
@@ -131,13 +132,13 @@ export default function HomePage() {
 
         <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: ShieldCheck, border: "border-l-amber-400/80", color: "text-amber-300", title: "Action Gates", desc: "Read/observe runs automatically; destructive & security ops wait for Approve / Cancel." },
-            { icon: EyeOff, border: "border-l-sky-400/80", color: "text-sky-300", title: "Blocked Sensitive Surfaces", desc: "1Password, Bitwarden, KeePass, Incognito & banking domains are hard-blocked." },
-            { icon: OctagonX, border: "border-l-rose-400/80", color: "text-rose-300", title: "Human-Interrupt & Panic Kill", desc: "Move your mouse or hit the panic hotkey and input injection stops immediately." },
-            { icon: Database, border: "border-l-neon", color: "text-neon", title: "Local Brain Vault", desc: "SQLite WAL + FTS5 personalization stays encrypted on your own machine." },
+            { icon: ShieldCheck, accent: "amber" as const, border: "border-l-amber-400/80", color: "text-amber-300", title: "Action Gates", desc: "Read/observe runs automatically; destructive & security ops wait for Approve / Cancel." },
+            { icon: EyeOff, accent: "sky" as const, border: "border-l-sky-400/80", color: "text-sky-300", title: "Blocked Sensitive Surfaces", desc: "1Password, Bitwarden, KeePass, Incognito & banking domains are hard-blocked." },
+            { icon: OctagonX, accent: "rose" as const, border: "border-l-rose-400/80", color: "text-rose-300", title: "Human-Interrupt & Panic Kill", desc: "Move your mouse or hit the panic hotkey and input injection stops immediately." },
+            { icon: Database, accent: "neon" as const, border: "border-l-neon", color: "text-neon", title: "Local Brain Vault", desc: "SQLite WAL + FTS5 personalization stays encrypted on your own machine." },
           ].map((item) => (
             <RevealItem key={item.title} className="h-full">
-              <SpotlightCard className={`h-full border-l-2 ${item.border} p-6`}>
+              <SpotlightCard accent={item.accent} className={`h-full border-l-2 ${item.border} p-6`}>
                 <item.icon className={`h-6 w-6 ${item.color}`} />
                 <h3 className="mt-4 text-base font-bold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm text-ink-body">{item.desc}</p>
@@ -163,8 +164,9 @@ export default function HomePage() {
 
         <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PRICING_TIERS.map((tier, idx) => {
+            const accents = ["emerald", "sky", "neon", "amber"] as const;
             const borders = [
-              "border-l-2 border-l-white/30",
+              "border-l-2 border-l-emerald-400/80",
               "border-l-2 border-l-sky-400/80",
               "border-neon/60 border-l-2 border-l-neon shadow-neon",
               "border-l-2 border-l-amber-400/80",
@@ -172,6 +174,7 @@ export default function HomePage() {
             return (
               <RevealItem key={tier.id} className="h-full">
                 <SpotlightCard
+                  accent={accents[idx % accents.length]}
                   className={`flex h-full flex-col justify-between p-6 ${borders[idx % borders.length]}`}
                 >
                   <div>

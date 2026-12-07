@@ -22,11 +22,11 @@ const HIGHLIGHTS = [
 ];
 
 const TIER_THEMES = [
-  { border: "border-l-neon", pill: "bg-neon text-black", latency: "border-neon/35 bg-surface-deep/50 text-neon" },
-  { border: "border-l-sky-400/80", pill: "bg-sky-400 text-black", latency: "border-sky-400/35 bg-sky-950/40 text-sky-300" },
-  { border: "border-l-neon", pill: "bg-neon text-black", latency: "border-neon/35 bg-surface-deep/50 text-neon" },
-  { border: "border-l-amber-400/80", pill: "bg-amber-300 text-black", latency: "border-amber-400/35 bg-amber-950/40 text-amber-300" },
-  { border: "border-l-emerald-400/80", pill: "bg-emerald-400 text-black", latency: "border-emerald-400/35 bg-emerald-950/40 text-emerald-300" },
+  { accent: "neon" as const, border: "border-l-neon", pill: "bg-neon text-black", latency: "border-neon/35 bg-surface-deep/50 text-neon" },
+  { accent: "sky" as const, border: "border-l-sky-400/80", pill: "bg-sky-400 text-black", latency: "border-sky-400/35 bg-sky-950/40 text-sky-300" },
+  { accent: "neon" as const, border: "border-l-neon", pill: "bg-neon text-black", latency: "border-neon/35 bg-surface-deep/50 text-neon" },
+  { accent: "amber" as const, border: "border-l-amber-400/80", pill: "bg-amber-300 text-black", latency: "border-amber-400/35 bg-amber-950/40 text-amber-300" },
+  { accent: "emerald" as const, border: "border-l-emerald-400/80", pill: "bg-emerald-400 text-black", latency: "border-emerald-400/35 bg-emerald-950/40 text-emerald-300" },
 ];
 
 export default function HowItWorksPage() {
@@ -80,7 +80,7 @@ export default function HowItWorksPage() {
           const theme = TIER_THEMES[idx % TIER_THEMES.length];
           return (
             <RevealItem key={tier.tier}>
-              <SpotlightCard className={`border-l-2 ${theme.border} p-6 sm:p-7 lg:min-h-[168px]`} cursorLabel="Inspect">
+              <SpotlightCard accent={theme.accent} className={`border-l-2 ${theme.border} p-6 sm:p-7 lg:min-h-[168px]`} cursorLabel="Inspect">
                 <div className="grid h-full gap-6 lg:grid-cols-12 lg:items-center">
                   <div className="space-y-3 lg:col-span-4">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">

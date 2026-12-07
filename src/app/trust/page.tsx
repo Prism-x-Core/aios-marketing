@@ -151,7 +151,7 @@ export default function TrustPage() {
       {/* 4 Guardrail Cards — equal height & aligned */}
       <RevealGroup className="grid items-stretch gap-6 md:grid-cols-2">
         <RevealItem className="h-full">
-          <SpotlightCard className="h-full border-l-2 border-l-sky-400/80 p-6" tilt3d>
+          <SpotlightCard accent="sky" className="h-full border-l-2 border-l-sky-400/80 p-6" tilt3d>
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-sky-300">SURFACE GUARD</span>
@@ -169,7 +169,7 @@ export default function TrustPage() {
         </RevealItem>
 
         <RevealItem className="h-full">
-          <SpotlightCard className="h-full border-l-2 border-l-rose-400/80 p-6" tilt3d>
+          <SpotlightCard accent="rose" className="h-full border-l-2 border-l-rose-400/80 p-6" tilt3d>
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-rose-300">LEASE CONTROL</span>
@@ -186,7 +186,7 @@ export default function TrustPage() {
         </RevealItem>
 
         <RevealItem className="h-full">
-          <SpotlightCard className="h-full border-l-2 border-l-neon p-6" tilt3d>
+          <SpotlightCard accent="neon" className="h-full border-l-2 border-l-neon p-6" tilt3d>
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-neon">LOCAL VAULT</span>
@@ -203,7 +203,7 @@ export default function TrustPage() {
         </RevealItem>
 
         <RevealItem className="h-full">
-          <SpotlightCard className="h-full border-l-2 border-l-amber-400/80 p-6" tilt3d>
+          <SpotlightCard accent="amber" className="h-full border-l-2 border-l-amber-400/80 p-6" tilt3d>
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-amber-300">AUDIT LEDGER</span>

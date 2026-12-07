@@ -29,6 +29,7 @@ const COLUMNS = [
   {
     title: "Available Now",
     horizon: "NOW · ALPHA",
+    accent: "neon" as const,
     badge: "available" as const,
     accentBorder: "border-l-neon",
     tagColor: "text-neon",
@@ -62,6 +63,7 @@ const COLUMNS = [
   {
     title: "In Development",
     horizon: "H1 2027",
+    accent: "amber" as const,
     badge: "in-dev" as const,
     accentBorder: "border-l-amber-400/80",
     tagColor: "text-amber-300",
@@ -89,6 +91,7 @@ const COLUMNS = [
   {
     title: "Planned",
     horizon: "HORIZON",
+    accent: "sky" as const,
     badge: "planned" as const,
     accentBorder: "border-l-sky-400/70",
     tagColor: "text-sky-300",
@@ -179,7 +182,7 @@ export default function RoadmapPage() {
       <RevealGroup className="grid items-stretch gap-6 lg:grid-cols-3">
         {COLUMNS.map((col) => (
           <RevealItem key={col.title} className="h-full">
-            <SpotlightCard className="h-full p-6" tilt3d>
+            <SpotlightCard key={col.title} accent={col.accent} className="h-full p-6" tilt3d>
               <div className="flex h-full flex-col">
                 <div className="mb-6 space-y-3 border-b border-white/10 pb-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">

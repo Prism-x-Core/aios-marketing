@@ -93,16 +93,18 @@ export default function PricingPage() {
       <RevealGroup className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
         {PRICING_TIERS.map((tier, idx) => {
           const price = yearly ? tier.yearlyPrice : tier.monthlyPrice;
-          const tierBorders = [
-            "border-l-2 border-l-white/30",
-            "border-l-2 border-l-sky-400/80",
-            "border-neon border-l-2 border-l-neon shadow-neon-strong",
-            "border-l-2 border-l-amber-400/80",
-          ];
+          const tierConfig = [
+            { accent: "emerald" as const, border: "border-l-2 border-l-emerald-400/80", check: "text-emerald-300", tag: "LOCAL STARTER" },
+            { accent: "sky" as const, border: "border-l-2 border-l-sky-400/80", check: "text-sky-300", tag: "MULTI-DEVICE" },
+            { accent: "neon" as const, border: "border-neon border-l-2 border-l-neon shadow-neon-strong", check: "text-neon", tag: "FULL AUTONOMY" },
+            { accent: "amber" as const, border: "border-l-2 border-l-amber-400/80", check: "text-amber-300", tag: "ENTERPRISE" },
+          ][idx % 4];
           return (
             <RevealItem key={tier.id} className="h-full">
               <SpotlightCard
-                className={`h-full p-6 ${tierBorders[idx % tierBorders.length]}`}
+                accent={tierConfig.accent}
+                className={`h-full p-6 ${tierConfig.border}`}
+                cursorLabel="Select"
                 tilt3d
               >
               <div className="relative z-10 flex flex-1 flex-col">
@@ -113,8 +115,8 @@ export default function PricingPage() {
                   ) : tier.badge ? (
                     <StatusBadge status={tier.badge} />
                   ) : (
-                    <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-                      Plan
+                    <span className={`font-mono text-xs uppercase tracking-wider ${tierConfig.check}`}>
+                      {tierConfig.tag}
                     </span>
                   )}
                 </div>
@@ -150,7 +152,7 @@ export default function PricingPage() {
                 <ul className="mt-6 flex-1 space-y-2.5 text-sm text-ink-body">
                   {tier.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-neon" />
+                      <Check className={`mt-1 h-3.5 w-3.5 shrink-0 ${tierConfig.check}`} />
                       <span>{f}</span>
                     </li>
                   ))}

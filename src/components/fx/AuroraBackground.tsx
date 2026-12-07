@@ -35,29 +35,33 @@ export function AuroraBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black">
+      {/* Continuous GPU-composited drifting aurora blobs */}
       <div
-        className="absolute -top-48 left-1/2 hidden h-[680px] w-[1040px] -translate-x-1/2 rounded-full opacity-70 lg:block"
+        className="absolute -top-48 left-1/2 h-[640px] w-[1040px] rounded-full will-change-transform"
         style={{
+          animation: "auroraDrift1 16s ease-in-out infinite",
           background:
-            "radial-gradient(ellipse at center, rgba(11, 61, 31, 0.45) 0%, rgba(0, 255, 106, 0.08) 40%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(11, 61, 31, 0.55) 0%, rgba(0, 255, 106, 0.12) 38%, transparent 72%)",
         }}
       />
       <div
-        className="absolute bottom-[-120px] right-[-8%] hidden h-[520px] w-[620px] rounded-full opacity-45 lg:block"
+        className="absolute bottom-[-140px] right-[-8%] h-[520px] w-[620px] rounded-full will-change-transform"
         style={{
+          animation: "auroraDrift2 20s ease-in-out infinite",
           background:
-            "radial-gradient(circle at center, rgba(0, 255, 106, 0.14) 0%, rgba(11, 61, 31, 0.18) 42%, transparent 72%)",
+            "radial-gradient(circle at center, rgba(56, 189, 248, 0.12) 0%, rgba(0, 255, 106, 0.1) 36%, transparent 72%)",
         }}
       />
+
+      {/* Continuous subtle neon scanline sweep */}
       <div
-        className="absolute inset-0 lg:hidden"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 45% at 50% 0%, rgba(11, 61, 31, 0.4) 0%, transparent 70%)",
-        }}
+        className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-neon/35 to-transparent will-change-transform"
+        style={{ animation: "scanSweep 12s linear infinite" }}
       />
-      <div className="dot-grid-mask absolute inset-0">
-        <div ref={gridRef} className="dot-grid absolute -inset-4 opacity-45 will-change-transform" />
+
+      {/* Breathing dot-grid with static mask */}
+      <div className="dot-grid-mask absolute inset-0" style={{ animation: "gridPulse 8s ease-in-out infinite" }}>
+        <div ref={gridRef} className="dot-grid absolute -inset-4 will-change-transform" />
       </div>
     </div>
   );
