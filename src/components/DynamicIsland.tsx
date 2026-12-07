@@ -82,7 +82,7 @@ export function DynamicIsland({
       layout
       transition={SPRING_ISLAND}
       className={cn(
-        "relative mx-auto overflow-hidden rounded-[26px] border border-neon/45 bg-black/90 text-white shadow-[0_0_32px_rgba(0,255,106,0.24)] backdrop-blur-xl",
+        "relative mx-auto overflow-hidden rounded-[26px] border border-neon/45 bg-black/95 text-white shadow-[0_0_24px_rgba(0,255,106,0.2)]",
         isExpanded ? "w-full max-w-[460px] px-4 py-3.5" : "w-[220px] px-4 py-2",
         className
       )}
@@ -100,7 +100,7 @@ export function DynamicIsland({
               <span className="h-2 w-2 rounded-full bg-neon shadow-[0_0_10px_#00FF6A]" />
               AIOS Ambient
             </span>
-            <span className="font-mono text-[10px] text-ink-muted">Ctrl+Space</span>
+            <span className="font-mono text-xs text-ink-muted">Ctrl+Space</span>
           </motion.div>
         )}
 
@@ -118,7 +118,7 @@ export function DynamicIsland({
               </div>
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-white">{title || "Listening…"}</p>
-                <p className="truncate font-mono text-[11px] text-ink-body">{subtitle || "Speak or type an OS intent"}</p>
+                <p className="truncate font-mono text-xs text-ink-body">{subtitle || "Speak or type an OS intent"}</p>
               </div>
             </div>
             <LiveWaveform />
@@ -138,9 +138,9 @@ export function DynamicIsland({
                 <Loader2 className="h-4 w-4 animate-spin text-neon" />
                 <span className="text-xs font-semibold text-white">{title || "Executing via UIA…"}</span>
               </div>
-              <span className="font-mono text-[11px] text-neon tabular-nums">{progressPct}%</span>
+              <span className="font-mono text-xs text-neon tabular-nums">{progressPct}%</span>
             </div>
-            {subtitle && <p className="font-mono text-[11px] text-ink-body">{subtitle}</p>}
+            {subtitle && <p className="font-mono text-xs text-ink-body">{subtitle}</p>}
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-surface-deep via-neon to-neon-glow"
@@ -165,7 +165,7 @@ export function DynamicIsland({
             </div>
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-white">{title || "Verified ✓"}</p>
-              <p className="truncate font-mono text-[11px] text-neon">{subtitle || "OS effect confirmed via readback"}</p>
+              <p className="truncate font-mono text-xs text-neon">{subtitle || "OS effect confirmed via readback"}</p>
             </div>
           </motion.div>
         )}
@@ -188,7 +188,7 @@ export function DynamicIsland({
                   key={opt}
                   type="button"
                   onClick={() => onSelectOption?.(opt)}
-                  className="rounded-full border border-neon/40 bg-surface-deep/50 px-3 py-1 font-mono text-[11px] text-white transition hover:border-neon hover:bg-neon/15"
+                  className="rounded-full border border-neon/40 bg-surface-deep/50 px-3 py-1 font-mono text-xs text-white transition hover:border-neon hover:bg-neon/15"
                 >
                   {opt}
                 </button>
@@ -209,7 +209,7 @@ export function DynamicIsland({
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
               <div>
                 <p className="text-xs font-semibold text-white">{title || "Approval needed: Delete 14 temp files"}</p>
-                <p className="font-mono text-[11px] text-ink-body">{subtitle || "High-risk filesystem mutation outside sandbox"}</p>
+                <p className="font-mono text-xs text-ink-body">{subtitle || "High-risk filesystem mutation outside sandbox"}</p>
               </div>
             </div>
             <div className="flex justify-end gap-2">
@@ -244,7 +244,7 @@ export function DynamicIsland({
             </div>
             <div>
               <p className="text-xs font-semibold text-white">{title || "Couldn't verify this page"}</p>
-              <p className="font-mono text-[11px] text-ink-body">{subtitle || "Route oracle returned 404"}</p>
+              <p className="font-mono text-xs text-ink-body">{subtitle || "Route oracle returned 404"}</p>
             </div>
           </motion.div>
         )}

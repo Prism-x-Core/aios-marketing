@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export function PrismxLogo({
@@ -10,22 +11,25 @@ export function PrismxLogo({
   asLink?: boolean;
   size?: "sm" | "lg";
 }) {
+  const px = size === "lg" ? 48 : 36;
   const imgSize = size === "lg" ? "h-12 w-12" : "h-9 w-9";
   const textSize = size === "lg" ? "text-2xl" : "text-lg";
 
   const content = (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <img
-        src="/prismx-logo.jpg"
+      <Image
+        src="/prismx-logo.svg"
         alt="PRISMX Logo"
+        width={px}
+        height={px}
+        priority
         className={cn(
           "rounded-full border border-neon/50 object-cover shadow-[0_0_16px_rgba(0,255,106,0.35)]",
           imgSize
         )}
       />
-      <span className={cn("font-display font-extrabold tracking-[0.18em] text-white", textSize)}>
-        PR<span className="text-neon">i</span>SM
-        <span className="text-neon">X</span>
+      <span className={cn("font-display font-bold tracking-[0.18em] text-white", textSize)}>
+        PRISM<span className="text-neon">X</span>
       </span>
     </span>
   );

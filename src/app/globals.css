@@ -9,47 +9,76 @@
 html {
   background-color: #000000;
   color: #A3B3A8;
+  scroll-padding-top: 4rem;
 }
 
 body {
   background: #000000;
   min-height: 100vh;
-  overflow-x: hidden;
   font-size: 16px;
   line-height: 1.7;
 }
 
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
 @layer utilities {
   .glass-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(8, 12, 9, 0.8);
     border: 1px solid rgba(0, 255, 106, 0.2);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(0, 255, 106, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(0, 255, 106, 0.1);
   }
 
   .glass-card-hover {
-    @apply glass-card transition-all duration-300;
+    @apply glass-card relative transition-[transform,border-color,box-shadow] duration-300;
+  }
+  .glass-card-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 106, 0.22);
   }
   .glass-card-hover:hover {
     border-color: rgba(0, 255, 106, 0.55);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 255, 106, 0.22);
     transform: translateY(-2px);
+  }
+  .glass-card-hover:hover::after {
+    opacity: 1;
+  }
+
+  .dot-grid-mask {
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
   }
 
   .dot-grid {
     background-image: radial-gradient(rgba(0, 255, 106, 0.22) 1px, transparent 1px);
     background-size: 26px 26px;
-    mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
   }
 
   .heading-display {
     @apply font-display font-medium tracking-[-0.02em] text-ink-heading;
+    overflow-wrap: anywhere;
   }
 
   .heading-hero {
-    font-size: clamp(2.5rem, 6vw, 6rem);
-    line-height: 1.03;
+    font-size: clamp(2.35rem, 6vw, 5.5rem);
+    line-height: 1.05;
     letter-spacing: -0.025em;
   }
 
@@ -61,6 +90,9 @@ body {
 
   .accent-serif {
     @apply font-serif italic font-normal text-neon;
+    font-size: 1.05em;
+    line-height: 1;
+    padding-right: 0.15em;
     text-shadow: 0 0 28px rgba(0, 255, 106, 0.45);
   }
 
@@ -74,7 +106,7 @@ body {
   }
 
   .tech-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.15em] text-neon;
+    @apply font-mono text-xs uppercase tracking-[0.15em] text-neon;
   }
 }
 

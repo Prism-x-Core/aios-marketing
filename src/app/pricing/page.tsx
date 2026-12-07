@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { PRICING_TIERS } from "@/data/site-data";
 import { StatusBadge } from "@/components/ui/badge";
@@ -33,7 +32,7 @@ export default function PricingPage() {
           as="h1"
           text="Capabilities & Autonomy, Not Usage Anxiety"
           accentWord="Autonomy,"
-          className="heading-hero mt-2 text-4xl sm:text-6xl"
+          className="heading-hero mt-2"
         />
         <p className="mt-4 text-base text-ink-body">
           You buy completed outcomes across your devices—never raw compute meters.
@@ -72,21 +71,30 @@ export default function PricingPage() {
         </div>
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
         {PRICING_TIERS.map((tier) => {
           const price = yearly ? tier.yearlyPrice : tier.monthlyPrice;
           return (
             <SpotlightCard
               key={tier.id}
-              className={`flex flex-col justify-between p-6 ${tier.popular ? "border-neon shadow-neon-strong" : ""}`}
+              className={`h-full p-6 ${tier.popular ? "border-neon shadow-neon-strong lg:scale-[1.03]" : ""}`}
             >
               {tier.popular && <GlowRing className="-right-20 -top-20 h-52 w-52 opacity-50" />}
-              <div className="relative z-10">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-lg font-bold text-white">{tier.name}</h2>
-                  {tier.popular && <StatusBadge status="popular" />}
-                  {!tier.popular && tier.badge && <StatusBadge status={tier.badge} />}
+              <div className="relative z-10 flex h-full flex-col">
+                {/* Fixed-height badge row so prices align across all 4 cards */}
+                <div className="mb-2 flex min-h-[26px] items-center justify-between gap-2">
+                  {tier.popular ? (
+                    <StatusBadge status="popular" />
+                  ) : tier.badge ? (
+                    <StatusBadge status={tier.badge} />
+                  ) : (
+                    <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                      Plan
+                    </span>
+                  )}
                 </div>
+
+                <h2 className="text-lg font-bold text-white">{tier.name}</h2>
 
                 <div className="mt-4 flex items-baseline gap-1 overflow-hidden">
                   <AnimatePresence mode="wait">
@@ -108,21 +116,25 @@ export default function PricingPage() {
 
                 <p className="mt-3 text-sm text-ink-body">{tier.description}</p>
 
-                <ul className="mt-6 space-y-2.5 text-xs text-ink-body">
+                <ul className="mt-6 flex-1 space-y-2.5 text-sm text-ink-body">
                   {tier.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon" />
+                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-neon" />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <Link href={tier.ctaHref} className="relative z-10 mt-8 block">
-                <MagneticButton variant={tier.popular ? "primary" : "secondary"} className="w-full">
-                  {tier.cta}
-                </MagneticButton>
-              </Link>
+                <div className="mt-auto pt-8">
+                  <MagneticButton
+                    href={tier.ctaHref}
+                    variant={tier.popular ? "primary" : "secondary"}
+                    className="w-full"
+                  >
+                    {tier.cta}
+                  </MagneticButton>
+                </div>
+              </div>
             </SpotlightCard>
           );
         })}
@@ -133,19 +145,21 @@ export default function PricingPage() {
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-white/10 font-mono text-xs text-neon">
-              <th className="py-3 pr-4">Capability</th>
+              <th className="sticky left-0 z-10 bg-[#080c09] py-3 pr-4">Capability</th>
               <th className="py-3 pr-4">Free Explorer</th>
               <th className="py-3 pr-4">Personal Mesh</th>
               <th className="py-3 pr-4">Autonomous Pro</th>
               <th className="py-3">Team / Workspace</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-xs text-ink-body">
+          <tbody className="divide-y divide-white/5 text-sm text-ink-body">
             {COMPARISON_ROWS.map((r) => (
               <tr key={r.feature}>
-                <td className="py-3.5 pr-4 font-medium text-white">{r.feature}</td>
+                <td className="sticky left-0 z-10 bg-[#080c09] py-3.5 pr-4 font-medium text-white">
+                  {r.feature}
+                </td>
                 {[r.free, r.personal, r.pro, r.team].map((val, i) => (
-                  <td key={i} className="py-3.5 pr-4 font-mono">
+                  <td key={i} className="py-3.5 pr-4 font-mono text-[13px]">
                     {val === true ? (
                       <Check className="h-4 w-4 text-neon" />
                     ) : val === false ? (

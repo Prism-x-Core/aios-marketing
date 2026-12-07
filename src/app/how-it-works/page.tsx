@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CASCADE_TIERS } from "@/data/site-data";
 import { StatusBadge } from "@/components/ui/badge";
 import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
@@ -22,7 +21,7 @@ export default function HowItWorksPage() {
           as="h1"
           text="How It Works: Fast & Honest"
           accentWord="Honest"
-          className="heading-hero text-4xl sm:text-6xl"
+          className="heading-hero"
         />
         <p className="text-base text-ink-body">
           Most computer-use agents take a screenshot on every click and guess pixel coordinates.
@@ -57,7 +56,7 @@ export default function HowItWorksPage() {
                 {tier.examples.map((ex) => (
                   <span
                     key={ex}
-                    className="rounded-full border border-neon/30 bg-black/70 px-3 py-1 font-mono text-[11px] text-neon"
+                    className="rounded-full border border-neon/30 bg-black/70 px-3 py-1 font-mono text-xs text-neon"
                   >
                     {ex}
                   </span>
@@ -91,11 +90,9 @@ export default function HowItWorksPage() {
           <p className="text-sm text-ink-body">
             When something cannot be verified, AIOS reports <span className="font-mono text-white">&quot;unverified&quot;</span> honestly.
           </p>
-          <Link href="/download">
-            <MagneticButton>
-              Download Windows Alpha <ArrowRight className="h-4 w-4" />
-            </MagneticButton>
-          </Link>
+          <MagneticButton href="/download">
+            Download Windows Alpha <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
         </div>
       </section>
     </div>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { DynamicIsland } from "@/components/DynamicIsland";
 import { MagneticButton } from "@/components/fx/MagneticButton";
 
@@ -24,9 +23,7 @@ export default function NotFound() {
         />
       </div>
 
-      <Link href="/">
-        <MagneticButton size="lg">Back to home</MagneticButton>
-      </Link>
+      <MagneticButton href="/" size="lg">Back to home</MagneticButton>
     </div>
   );
 }

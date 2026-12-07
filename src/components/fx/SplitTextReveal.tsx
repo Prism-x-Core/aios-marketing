@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { MOTION_EASE, MOTION_STAGGER } from "@/lib/motion";
+import { MOTION_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface SplitTextRevealProps {
@@ -25,36 +25,40 @@ export function SplitTextReveal({
   const words = text.split(" ");
   const isHero = Tag === "h1";
 
-  return (
-    <Tag className={cn("heading-display", className)}>
-      {words.map((word, idx) => {
-        const clean = word.replace(/[.,!?]/g, "").toLowerCase();
-        const isAccent = accentWord && clean === accentWord.toLowerCase();
-        const isShimmer = shimmerWord && clean === shimmerWord.toLowerCase();
+  const renderedWords = words.map((word, idx) => {
+    const clean = word.replace(/[.,!?]/g, "").toLowerCase();
+    const isAccent = accentWord && clean === accentWord.toLowerCase();
+    const isShimmer = shimmerWord && clean === shimmerWord.toLowerCase();
 
-        return (
-          <motion.span
-            key={`${word}-${idx}`}
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            animate={isHero ? { opacity: 1, y: 0 } : undefined}
-            whileInView={isHero ? undefined : { opacity: 1, y: 0 }}
-            viewport={isHero ? undefined : { once: true, amount: "some" }}
-            transition={{
-              duration: 0.55,
-              delay: delay + idx * Math.min(MOTION_STAGGER, 0.045),
-              ease: MOTION_EASE,
-            }}
-            className={cn(
-              "inline-block will-change-transform",
-              isAccent && "accent-serif pr-1",
-              isShimmer && !isAccent && "shimmer-text"
-            )}
-          >
-            {word}
-            {idx < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
-        );
-      })}
-    </Tag>
+    return (
+      <span key={`${word}-${idx}`}>
+        <span
+          className={cn(
+            "inline-block",
+            isAccent && "accent-serif",
+            isShimmer && !isAccent && "shimmer-text"
+          )}
+        >
+          {word}
+        </span>
+        {idx < words.length - 1 ? " " : ""}
+      </span>
+    );
+  });
+
+  // Render hero H1 immediately at opacity: 1 so LCP is never delayed by JS hydration
+  if (isHero || reduced) {
+    return <Tag className={cn("heading-display", className)}>{renderedWords}</Tag>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.5, delay, ease: MOTION_EASE }}
+    >
+      <Tag className={cn("heading-display", className)}>{renderedWords}</Tag>
+    </motion.div>
   );
 }

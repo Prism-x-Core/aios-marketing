@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useRef, useState } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, Html, Line } from "@react-three/drei";
-import * as THREE from "three";
+import { useInView, useReducedMotion } from "framer-motion";
 
 interface GraphNode {
   id: string;
@@ -32,23 +32,23 @@ const EDGES: Array<[number, number]> = [
 ];
 
 function NodeMesh({ node }: { node: GraphNode }) {
-  const meshRef = useRef<THREE.Mesh>(null);
+  const { invalidate } = useThree();
   const [hovered, setHovered] = useState(false);
-
-  useFrame(({ clock }) => {
-    if (!meshRef.current) return;
-    const pulse = 1 + Math.sin(clock.elapsedTime * 2.2 + node.pos[0]) * 0.08;
-    meshRef.current.scale.setScalar(hovered ? pulse * 1.25 : pulse);
-  });
 
   return (
     <group position={node.pos}>
       <mesh
-        ref={meshRef}
-        onPointerOver={() => setHovered(true)}
-        onPointerOut={() => setHovered(false)}
+        scale={hovered ? 1.25 : 1}
+        onPointerOver={() => {
+          setHovered(true);
+          invalidate();
+        }}
+        onPointerOut={() => {
+          setHovered(false);
+          invalidate();
+        }}
       >
-        <sphereGeometry args={[node.size, 24, 24]} />
+        <sphereGeometry args={[node.size, 20, 20]} />
         <meshStandardMaterial
           color={hovered ? "#22E07A" : "#00FF6A"}
           emissive="#00FF6A"
@@ -57,22 +57,20 @@ function NodeMesh({ node }: { node: GraphNode }) {
           metalness={0.4}
         />
       </mesh>
-      <Html distanceFactor={8} position={[0, node.size + 0.25, 0]} center>
-        <div
-          className={`pointer-events-none whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] transition ${
-            hovered
-              ? "border-neon bg-black/95 text-neon shadow-neon"
-              : "border-neon/30 bg-black/75 text-white/80"
-          }`}
-        >
-          {node.label}
-        </div>
-      </Html>
+      {hovered && (
+        <Html distanceFactor={8} position={[0, node.size + 0.25, 0]} center>
+          <div className="pointer-events-none whitespace-nowrap rounded-full border border-neon bg-black/95 px-2.5 py-0.5 font-mono text-xs text-neon shadow-neon">
+            {node.label}
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
 
 function GraphScene() {
+  const { invalidate } = useThree();
+
   return (
     <>
       <ambientLight intensity={0.45} />
@@ -91,17 +89,62 @@ function GraphScene() {
       {NODES.map((n) => (
         <NodeMesh key={n.id} node={n} />
       ))}
-      <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={1.1} />
+      <OrbitControls enableZoom={false} onChange={() => invalidate()} />
     </>
   );
 }
 
-export default function KnowledgeGraph3D() {
+function StaticGraphFallback() {
   return (
-    <div data-cursor="Drag" className="h-[340px] w-full overflow-hidden rounded-inner border border-neon/25 bg-black/85">
-      <Canvas camera={{ position: [0, 0.5, 5.4], fov: 46 }} dpr={[1, 1.5]}>
-        <GraphScene />
-      </Canvas>
+    <div className="flex h-[340px] w-full flex-col items-center justify-center gap-4 rounded-inner border border-neon/25 bg-black/85 p-6 text-center">
+      <p className="font-mono text-xs uppercase tracking-[0.15em] text-neon">
+        Local Knowledge Graph · SQLite FTS5
+      </p>
+      <div className="flex max-w-md flex-wrap justify-center gap-2">
+        {NODES.map((n) => (
+          <span
+            key={n.id}
+            className="rounded-full border border-neon/35 bg-surface-elevated px-3 py-1 font-mono text-xs text-white"
+          >
+            {n.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function KnowledgeGraph3D() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { once: true, amount: "some" });
+  const reduced = useReducedMotion();
+  const [fallback, setFallback] = useState(false);
+
+  useEffect(() => {
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowCores = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+    if (reduced || isCoarse || lowCores) {
+      setFallback(true);
+    }
+  }, [reduced]);
+
+  if (fallback) {
+    return <StaticGraphFallback />;
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      data-cursor="Drag"
+      className="h-[340px] w-full overflow-hidden rounded-inner border border-neon/25 bg-black/85"
+    >
+      {inView ? (
+        <Canvas frameloop="demand" camera={{ position: [0, 0.5, 5.4], fov: 46 }} dpr={[1, 1.5]}>
+          <GraphScene />
+        </Canvas>
+      ) : (
+        <StaticGraphFallback />
+      )}
     </div>
   );
 }

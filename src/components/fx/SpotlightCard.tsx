@@ -10,6 +10,8 @@ interface SpotlightCardProps {
   className?: string;
   cursorLabel?: string;
   tilt3d?: boolean;
+  /** Set true only when rendered inside a parent with initial="hidden" whileInView="visible" */
+  withVariants?: boolean;
 }
 
 export function SpotlightCard({
@@ -17,58 +19,72 @@ export function SpotlightCard({
   className,
   cursorLabel,
   tilt3d = false,
+  withVariants = false,
 }: SpotlightCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const spotRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    if (reduced || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    if (spotRef.current) {
-      spotRef.current.style.opacity = "1";
-      spotRef.current.style.background = `radial-gradient(340px circle at ${x}px ${y}px, rgba(0, 255, 106, 0.14), transparent 65%)`;
-    }
+    cardRef.current.style.setProperty("--x", `${x}px`);
+    cardRef.current.style.setProperty("--y", `${y}px`);
+    cardRef.current.style.setProperty("--spot-opacity", "1");
 
-    if (tilt3d) {
+    if (tilt3d && tiltRef.current) {
       const rx = ((y / rect.height) - 0.5) * -8;
       const ry = ((x / rect.width) - 0.5) * 8;
-      ref.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
+      tiltRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
     }
   };
 
   const handleLeave = () => {
-    if (spotRef.current) {
-      spotRef.current.style.opacity = "0";
+    if (cardRef.current) {
+      cardRef.current.style.setProperty("--spot-opacity", "0");
     }
-    if (tilt3d && ref.current) {
-      ref.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
+    if (tilt3d && tiltRef.current) {
+      tiltRef.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
     }
   };
 
+  const Wrapper = withVariants ? motion.div : "div";
+
   return (
-    <motion.div
-      ref={ref}
-      variants={fadeUp}
+    <Wrapper
+      ref={cardRef}
+      {...(withVariants ? { variants: fadeUp } : {})}
       data-cursor={cursorLabel}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={cn(
-        "glass-card relative overflow-hidden rounded-card transition-[transform,border-color] duration-200 ease-out hover:border-neon/55",
+        "glass-card relative overflow-hidden rounded-card transition-colors duration-200 hover:border-neon/55",
         className
       )}
     >
       {!reduced && (
         <div
-          ref={spotRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-200"
+          className="pointer-events-none absolute -inset-px transition-opacity duration-200"
+          style={{
+            opacity: "var(--spot-opacity, 0)",
+            background:
+              "radial-gradient(340px circle at var(--x, -999px) var(--y, -999px), rgba(0, 255, 106, 0.14), transparent 65%)",
+          }}
         />
       )}
-      <div className="relative z-10">{children}</div>
-    </motion.div>
+      <div
+        ref={tiltRef}
+        className={cn(
+          "relative z-10 h-full",
+          tilt3d && "transition-transform duration-200 ease-out will-change-transform"
+        )}
+      >
+        {children}
+      </div>
+    </Wrapper>
   );
 }

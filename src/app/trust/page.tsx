@@ -42,7 +42,7 @@ export default function TrustPage() {
           as="h1"
           text="Trust & Zero-Trust Safety"
           accentWord="Zero-Trust"
-          className="heading-hero text-4xl sm:text-6xl"
+          className="heading-hero"
         />
         <p className="text-base text-ink-body">
           OS automation is only useful if you can trust it with your workstation. AIOS enforces

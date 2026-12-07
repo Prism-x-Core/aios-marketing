@@ -1,16 +1,22 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 export function NeonRing({ className = "" }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: "some" });
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
+      ref={ref}
       aria-hidden="true"
-      animate={{ rotate: 360 }}
+      animate={!reduced && inView ? { rotate: 360 } : undefined}
       transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-      className={`pointer-events-none absolute rounded-full border border-neon/20 ${className}`}
+      className={`pointer-events-none absolute hidden rounded-full border border-neon/20 lg:block ${className}`}
     >
-      <div className="absolute -top-[1px] left-1/4 h-[2px] w-1/3 rounded-full bg-gradient-to-r from-transparent via-neon to-transparent shadow-[0_0_18px_#00FF6A]" />
+      <div className="absolute -top-[1px] left-1/4 h-[2px] w-1/3 rounded-full bg-gradient-to-r from-transparent via-neon to-transparent" />
     </motion.div>
   );
 }
@@ -40,6 +46,8 @@ export function GlassXWatermark({ className = "" }: { className?: string }) {
 }
 
 export function CircuitTraces({ className = "" }: { className?: string }) {
+  const reduced = useReducedMotion();
+
   return (
     <svg
       aria-hidden="true"
@@ -52,9 +60,9 @@ export function CircuitTraces({ className = "" }: { className?: string }) {
         stroke="rgba(0, 255, 106, 0.28)"
         strokeWidth="1.5"
         strokeDasharray="1300"
-        initial={{ strokeDashoffset: 1300, opacity: 0.2 }}
-        whileInView={{ strokeDashoffset: 0, opacity: 1 }}
-        viewport={{ once: true }}
+        initial={reduced ? { opacity: 0.4 } : { strokeDashoffset: 1300, opacity: 0.2 }}
+        whileInView={reduced ? { opacity: 1 } : { strokeDashoffset: 0, opacity: 1 }}
+        viewport={{ once: true, amount: "some" }}
         transition={{ duration: 1.6, ease: "easeOut" }}
       />
       <circle cx="240" cy="110" r="4" fill="#00FF6A" />

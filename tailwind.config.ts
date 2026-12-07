@@ -25,14 +25,14 @@ const config: Config = {
         ink: {
           heading: "#FFFFFF",
           body: "#A3B3A8",
-          muted: "#5C6B61",
+          muted: "#8A9A8F",
         },
       },
       fontFamily: {
-        display: ["'Clash Display'", "'General Sans'", "system-ui", "sans-serif"],
-        serif: ["'Instrument Serif'", "Georgia", "serif"],
-        sans: ["'Satoshi'", "'Inter'", "system-ui", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       boxShadow: {
         neon: "0 0 24px rgba(0, 255, 106, 0.35), 0 0 60px rgba(34, 224, 122, 0.15)",
@@ -53,10 +53,15 @@ const config: Config = {
           "94%": { opacity: "0.85", transform: "translate(-1px, 1px)" },
           "96%": { opacity: "0.95", transform: "translate(1px, -1px)" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         shimmer: "shimmerSweep 6s linear infinite",
         glitch: "glitchFlicker 3.8s infinite",
+        marquee: "marquee 28s linear infinite",
       },
     },
   },

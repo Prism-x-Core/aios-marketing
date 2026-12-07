@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-2xl space-y-3">
         <ScrambleText text="CONTACT PRISM" className="tech-label" />
-        <SplitTextReveal as="h1" text="Get in Touch" accentWord="Touch" className="heading-hero text-4xl sm:text-6xl" />
+        <SplitTextReveal as="h1" text="Get in Touch" accentWord="Touch" className="heading-hero" />
         <p className="text-base text-ink-body">
           Questions about Team / Workspace deployments, alpha support, or press inquiries?
         </p>
@@ -38,7 +38,7 @@ export default function ContactPage() {
               />
               <label
                 htmlFor="c-name"
-                className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[10px]"
+                className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs"
               >
                 Name
               </label>
@@ -53,7 +53,7 @@ export default function ContactPage() {
               />
               <label
                 htmlFor="c-email"
-                className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[10px]"
+                className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs"
               >
                 Email
               </label>
@@ -69,7 +69,7 @@ export default function ContactPage() {
               />
               <label
                 htmlFor="c-company"
-                className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[10px]"
+                className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs"
               >
                 Company
               </label>
@@ -97,7 +97,7 @@ export default function ContactPage() {
             />
             <label
               htmlFor="c-msg"
-              className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[10px]"
+              className="pointer-events-none absolute left-4 top-3.5 text-xs text-ink-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-neon peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs"
             >
               Message
             </label>

@@ -7,7 +7,7 @@ export function Counter({
   to,
   prefix = "",
   suffix = "",
-  durationMs = 900,
+  durationMs = 800,
 }: {
   to: number;
   prefix?: string;
@@ -15,15 +15,15 @@ export function Counter({
   durationMs?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: "some" });
   const reduced = useReducedMotion();
-  const [val, setVal] = useState(reduced ? to : 0);
+  // Render final value in SSR/initial HTML to avoid 0 flash
+  const [val, setVal] = useState(to);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!inView || reduced) {
-      if (inView) setVal(to);
-      return;
-    }
+    if (!inView || reduced || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {

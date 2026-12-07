@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 
-export function CustomCursor() {
-  const reduced = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
+function CustomCursorInner() {
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
   const [isPointerTarget, setIsPointerTarget] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const lastLabelRef = useRef<string | null>(null);
   const lastPointerRef = useRef(false);
 
@@ -17,10 +16,14 @@ export function CustomCursor() {
   const ry = useSpring(-100, { stiffness: 180, damping: 24 });
 
   useEffect(() => {
-    if (reduced) return;
-    const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
-    if (isTouch) return;
-    setEnabled(true);
+    document.documentElement.classList.add("custom-cursor-active");
+
+    const checkModal = () => {
+      setModalOpen(Boolean(document.querySelector('[aria-modal="true"], [role="dialog"]')));
+    };
+    const observer = new MutationObserver(checkModal);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+    checkModal();
 
     const onMove = (e: MouseEvent) => {
       sx.set(e.clientX);
@@ -44,10 +47,24 @@ export function CustomCursor() {
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [reduced, rx, ry, sx, sy]);
+    return () => {
+      document.documentElement.classList.remove("custom-cursor-active");
+      observer.disconnect();
+      window.removeEventListener("mousemove", onMove);
+    };
+  }, [rx, ry, sx, sy]);
 
-  if (!enabled) return null;
+  useEffect(() => {
+    if (modalOpen) {
+      document.documentElement.classList.remove("custom-cursor-active");
+    } else {
+      document.documentElement.classList.add("custom-cursor-active");
+    }
+  }, [modalOpen]);
+
+  if (modalOpen) return null;
+
+  const ringScale = hoverLabel ? 2.4 : isPointerTarget ? 1.5 : 1;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90]">
@@ -57,21 +74,32 @@ export function CustomCursor() {
       />
       <motion.div
         style={{ x: rx, y: ry }}
-        animate={{
-          width: hoverLabel ? 64 : isPointerTarget ? 40 : 26,
-          height: hoverLabel ? 64 : isPointerTarget ? 40 : 26,
-          marginLeft: hoverLabel ? -32 : isPointerTarget ? -20 : -13,
-          marginTop: hoverLabel ? -32 : isPointerTarget ? -20 : -13,
-        }}
+        animate={{ scale: ringScale }}
         transition={{ type: "spring", stiffness: 280, damping: 24 }}
-        className="fixed flex items-center justify-center rounded-full border border-neon/60 bg-neon/5"
+        className="fixed -ml-3.5 -mt-3.5 flex h-7 w-7 items-center justify-center rounded-full border border-neon/60 bg-neon/5"
       >
         {hoverLabel && (
-          <span className="font-mono text-[10px] uppercase tracking-wider text-neon">
+          <span className="font-mono text-[6px] uppercase tracking-wider text-neon">
             {hoverLabel}
           </span>
         )}
       </motion.div>
     </div>
   );
+}
+
+export function CustomCursor() {
+  const reduced = useReducedMotion();
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+    if (!isTouch && window.innerWidth >= 1024) {
+      setEnabled(true);
+    }
+  }, [reduced]);
+
+  if (!enabled) return null;
+  return <CustomCursorInner />;
 }
