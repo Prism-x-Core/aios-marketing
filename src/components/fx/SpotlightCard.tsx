@@ -61,7 +61,7 @@ export function SpotlightCard({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={cn(
-        "glass-card relative overflow-hidden rounded-card transition-colors duration-200 hover:border-neon/55",
+        "glass-card relative flex flex-col overflow-hidden rounded-card transition-colors duration-200 hover:border-neon/55",
         className
       )}
     >
@@ -79,7 +79,7 @@ export function SpotlightCard({
       <div
         ref={tiltRef}
         className={cn(
-          "relative z-10 h-full",
+          "relative z-10 flex flex-1 flex-col",
           tilt3d && "transition-transform duration-200 ease-out will-change-transform"
         )}
       >

@@ -18,13 +18,14 @@ export function PrismxLogo({
   const content = (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <Image
-        src="/prismx-logo.svg"
+        src="/prismx-logo.jpg"
         alt="PRISMX Logo"
         width={px}
         height={px}
+        unoptimized
         priority
         className={cn(
-          "rounded-full border border-neon/50 object-cover shadow-[0_0_16px_rgba(0,255,106,0.35)]",
+          "shrink-0 rounded-full border border-neon/50 object-cover shadow-[0_0_16px_rgba(0,255,106,0.35)]",
           imgSize
         )}
       />

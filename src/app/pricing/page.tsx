@@ -93,10 +93,9 @@ export default function PricingPage() {
           return (
             <SpotlightCard
               key={tier.id}
-              className={`h-full p-6 ${tier.popular ? "border-neon shadow-neon-strong lg:scale-[1.03]" : ""}`}
+              className={`h-full p-6 ${tier.popular ? "border-neon shadow-neon-strong" : ""}`}
             >
-              {tier.popular && <GlowRing className="-right-20 -top-20 h-52 w-52 opacity-50" />}
-              <div className="relative z-10 flex h-full flex-col">
+              <div className="relative z-10 flex flex-1 flex-col">
                 {/* Fixed-height badge row so prices align across all 4 cards */}
                 <div className="mb-2 flex min-h-[26px] items-center justify-between gap-2">
                   {tier.popular ? (
@@ -112,7 +111,7 @@ export default function PricingPage() {
 
                 <h2 className="text-lg font-bold text-white">{tier.name}</h2>
 
-                <div className="mt-4 flex items-baseline gap-1 overflow-hidden">
+                <div className="mt-4 flex min-h-[56px] flex-wrap items-baseline gap-x-1.5 gap-y-0.5 overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={price}
@@ -136,7 +135,7 @@ export default function PricingPage() {
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm text-ink-body">{tier.description}</p>
+                <p className="mt-3 min-h-[64px] text-sm text-ink-body">{tier.description}</p>
 
                 <ul className="mt-6 flex-1 space-y-2.5 text-sm text-ink-body">
                   {tier.features.map((f) => (
