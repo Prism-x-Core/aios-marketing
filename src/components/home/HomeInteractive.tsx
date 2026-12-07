@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Play, Download, ArrowRight, Layers, Cpu, X, CheckCircle2 } from "lucide-react";
@@ -40,14 +40,46 @@ export function HomeHeroSection() {
   const [islandTitle, setIslandTitle] = useState("Listening…");
   const [islandSub, setIslandSub] = useState("Click a prompt chip below to see live actuation");
   const [demoOpen, setDemoOpen] = useState(false);
+  const openerRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!demoOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // Move focus into dialog
+    const closeBtn = dialogRef.current?.querySelector<HTMLElement>("button");
+    closeBtn?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDemoOpen(false);
+      if (e.key === "Escape") {
+        setDemoOpen(false);
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      const openerBtn = openerRef.current?.querySelector<HTMLElement>("button");
+      openerBtn?.focus();
+    };
   }, [demoOpen]);
 
   const runPromptChip = (chip: (typeof PROMPT_CHIPS)[number]) => {
@@ -101,15 +133,17 @@ export function HomeHeroSection() {
               <Download className="h-4 w-4 shrink-0" />
               Download Windows Alpha
             </MagneticButton>
-            <MagneticButton
-              size="lg"
-              variant="secondary"
-              onClick={() => setDemoOpen(true)}
-              className="w-full sm:w-auto"
-            >
-              <Play className="h-4 w-4 shrink-0" />
-              Watch 45s Live Control Demo
-            </MagneticButton>
+            <div ref={openerRef} className="inline-flex w-full sm:w-auto">
+              <MagneticButton
+                size="lg"
+                variant="secondary"
+                onClick={() => setDemoOpen(true)}
+                className="w-full sm:w-auto"
+              >
+                <Play className="h-4 w-4 shrink-0" />
+                See a 3-step walkthrough
+              </MagneticButton>
+            </div>
           </div>
         </div>
 
@@ -164,15 +198,18 @@ export function HomeHeroSection() {
         </div>
       </div>
 
-      {/* 45s Live Control Demo Modal */}
+      {/* 3-Step Live Control Walkthrough Modal */}
       {demoOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="45 second Live Control Demo"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          aria-label="3-step Live Control Walkthrough"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDemoOpen(false);
+          }}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
         >
-          <div className="glass-card relative w-full max-w-2xl rounded-card p-6">
+          <div ref={dialogRef} className="glass-card relative w-full max-w-2xl rounded-card p-6">
             <button
               type="button"
               aria-label="Close demo modal"
@@ -181,7 +218,7 @@ export function HomeHeroSection() {
             >
               <X className="h-4 w-4" />
             </button>
-            <p className="tech-label">45s LIVE CONTROL WALKTHROUGH</p>
+            <p className="tech-label">3-STEP LIVE CONTROL WALKTHROUGH</p>
             <h3 className="heading-display mt-1 text-xl font-medium">
               From Spoken Intent to Verified OS Effect
             </h3>
@@ -205,7 +242,7 @@ export function HomeHeroSection() {
             </div>
             <div className="mt-5 flex justify-end">
               <MagneticButton href="/download" size="sm" onClick={() => setDemoOpen(false)}>
-                Try Windows Alpha Now
+                Download Windows Alpha
               </MagneticButton>
             </div>
           </div>

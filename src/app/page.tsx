@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ShieldCheck, EyeOff, OctagonX, Database, ArrowRight } from "lucide-react";
 import { HomeHeroSection, DualSurfaceSection } from "@/components/home/HomeInteractive";
 import { GlassXWatermark } from "@/components/brand/CircuitMotifs";
@@ -144,17 +145,25 @@ export default function HomePage() {
           {PRICING_TIERS.map((tier) => (
             <SpotlightCard
               key={tier.id}
-              className={`p-6 ${tier.popular ? "border-neon/60 shadow-neon" : ""}`}
+              className={`flex h-full flex-col justify-between p-6 ${tier.popular ? "border-neon/60 shadow-neon" : ""}`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-bold text-white">{tier.name}</h3>
-                {tier.popular && <StatusBadge status="popular" />}
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-white">{tier.name}</h3>
+                  {tier.popular && <StatusBadge status="popular" />}
+                </div>
+                <p className="mt-3 font-display text-3xl font-semibold text-white">
+                  {tier.monthlyPrice}
+                  <span className="font-sans text-xs font-normal text-ink-muted">/mo</span>
+                </p>
+                <p className="mt-2 text-sm text-ink-body">{tier.description}</p>
               </div>
-              <p className="mt-3 font-display text-3xl font-semibold text-white">
-                {tier.monthlyPrice}
-                <span className="font-sans text-xs font-normal text-ink-muted">/mo</span>
-              </p>
-              <p className="mt-2 text-sm text-ink-body">{tier.description}</p>
+              <Link
+                href={tier.ctaHref}
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-neon hover:underline"
+              >
+                {tier.cta} <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </SpotlightCard>
           ))}
         </div>
@@ -176,7 +185,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
               <MagneticButton href="/download" size="lg" variant="primary" className="w-full sm:w-auto">
-                Download Windows Build
+                Download Windows Alpha
               </MagneticButton>
               <MagneticButton href="/download" size="lg" variant="secondary" className="w-full sm:w-auto">
                 Join Early Access

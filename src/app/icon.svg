@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none">
+  <text x="4" y="35" font-family="Orbitron, Arial Black, sans-serif" font-weight="800" font-size="32" letter-spacing="4" fill="#FFFFFF">PRISM</text>
+  <!-- Split Solid + Outline Neon Green X -->
+  <polygon points="184,9 197,9 211,24 197,39 184,39 198,24" fill="#00FF6A"/>
+  <polygon points="228,9 215,9 201,24 215,39 228,39 214,24" fill="none" stroke="#00FF6A" stroke-width="2.5"/>
+</svg>

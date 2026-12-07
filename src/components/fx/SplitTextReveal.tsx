@@ -25,10 +25,13 @@ export function SplitTextReveal({
   const words = text.split(" ");
   const isHero = Tag === "h1";
 
+  const cleanAccent = accentWord?.replace(/[.,!?]/g, "").toLowerCase();
+  const cleanShimmer = shimmerWord?.replace(/[.,!?]/g, "").toLowerCase();
+
   const renderedWords = words.map((word, idx) => {
     const clean = word.replace(/[.,!?]/g, "").toLowerCase();
-    const isAccent = accentWord && clean === accentWord.toLowerCase();
-    const isShimmer = shimmerWord && clean === shimmerWord.toLowerCase();
+    const isAccent = Boolean(cleanAccent && clean === cleanAccent);
+    const isShimmer = Boolean(cleanShimmer && clean === cleanShimmer);
 
     return (
       <span key={`${word}-${idx}`}>

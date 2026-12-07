@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { PrismxLogo } from "@/components/brand/PrismxLogo";
 import { CircuitTraces } from "@/components/brand/CircuitMotifs";
 import { StatusBadge } from "@/components/ui/badge";
@@ -30,6 +31,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Resources",
     links: [
+      { label: "FAQ", href: "/faq" },
       { label: "Changelog", href: "/changelog" },
       { label: "Early Access", href: "/download" },
       { label: "Log in / Sign up", href: "/login" },
@@ -45,8 +47,11 @@ const FOOTER_COLUMNS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  if (pathname === "/login") return null;
 
   return (
     <footer className="relative border-t border-neon/20 bg-black pt-14 pb-10">
@@ -116,10 +121,8 @@ export function Footer() {
             © {new Date().getFullYear()} Prism-x-Inc. Windows Desktop + Local PC Control: Available Now (Alpha) · Android/iOS Mesh & 24/7 Agents: In Active Development.
           </p>
           <div className="flex items-center gap-4 font-mono">
-            <a href="https://x.com" target="_blank" rel="noreferrer" className="hover:text-neon">X</a>
             <a href="https://github.com/Prism-x-Core" target="_blank" rel="noreferrer" className="hover:text-neon">GitHub</a>
-            <a href="https://discord.com" target="_blank" rel="noreferrer" className="hover:text-neon">Discord</a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-neon">LinkedIn</a>
+            <a href="mailto:hello@prismx.ai" className="hover:text-neon">hello@prismx.ai</a>
           </div>
         </div>
       </div>

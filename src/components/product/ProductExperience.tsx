@@ -153,13 +153,15 @@ export function ProductExperience() {
           </div>
 
           <div className="mx-auto mt-10 max-w-xl">
-            <DynamicIsland
-              state={activeHero.state}
-              title={activeHero.title}
-              subtitle={activeHero.subtitle}
-              progressPct={activeHero.progressPct}
-            />
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <div className="min-h-[112px]">
+              <DynamicIsland
+                state={activeHero.state}
+                title={activeHero.title}
+                subtitle={activeHero.subtitle}
+                progressPct={activeHero.progressPct}
+              />
+            </div>
+            <div className="mt-5 flex flex-wrap justify-center gap-1.5 sm:gap-2">
               {SCROLL_STATES.map((s, i) => (
                 <button
                   key={s.state}
@@ -168,7 +170,7 @@ export function ProductExperience() {
                     stageRef.current = i;
                     setScrollStage(i);
                   }}
-                  className={`rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider transition ${
+                  className={`rounded-full px-2.5 py-1 font-mono text-xs uppercase tracking-wider transition sm:px-3 ${
                     scrollStage === i
                       ? "bg-neon font-bold text-black shadow-neon"
                       : "border border-white/15 text-ink-muted hover:text-white"
@@ -196,14 +198,14 @@ export function ProductExperience() {
 
         <div
           ref={galleryTrackRef}
-          className="grid gap-6 md:grid-cols-2 lg:flex lg:w-max lg:flex-nowrap lg:gap-6"
+          className="grid min-h-[210px] gap-6 md:grid-cols-2 lg:flex lg:w-max lg:flex-nowrap lg:gap-6"
         >
           {GALLERY_CARDS.map((card) => (
             <SpotlightCard
               key={card.label}
               tilt3d
               cursorLabel="View"
-              className="flex w-full flex-col justify-between p-6 lg:w-[370px]"
+              className="flex min-h-[190px] w-full flex-col justify-between p-6 lg:w-[370px]"
             >
               <p className="mb-4 font-mono text-xs uppercase tracking-wider text-neon">{card.label}</p>
               <DynamicIsland state={card.state} title={card.title} subtitle={card.subtitle} />
@@ -251,7 +253,7 @@ export function ProductExperience() {
       <SectionDivider />
 
       {/* 4. MISSION CONTROL HUB */}
-      <section ref={hubSectionRef} className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+      <section ref={hubSectionRef} className="mx-auto max-w-7xl overflow-x-clip px-4 pb-24 pt-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <ScrambleText text="SURFACE 02 // MISSION CONTROL HUB" className="tech-label" />
@@ -283,7 +285,7 @@ export function ProductExperience() {
 
         <motion.div
           style={{ scale: hubScale, opacity: hubOpacity }}
-          className="glass-card mt-8 rounded-card p-6 sm:p-8 will-change-transform"
+          className="glass-card mt-8 overflow-hidden rounded-card p-6 sm:p-8 will-change-transform"
         >
           {selectedHubTab === "graph" && (
             <div className="grid gap-8 lg:grid-cols-5 lg:items-center">
@@ -377,3 +379,4 @@ export function ProductExperience() {
     </div>
   );
 }
+

@@ -59,10 +59,12 @@ export default function TrustPage() {
             writes outside your sandbox, closing unsaved windows, and security changes pause and
             present an explicit <strong className="text-white">Approve / Cancel</strong> card.
           </p>
-          <ScrambleText
-            text={`STATUS // ${confirmState === "pending" ? "AWAITING USER DECISION" : confirmState.toUpperCase()}`}
-            className="tech-label block"
-          />
+          <div aria-live="polite">
+            <ScrambleText
+              text={`STATUS // ${confirmState === "pending" ? "AWAITING USER DECISION" : confirmState.toUpperCase()}`}
+              className="tech-label block"
+            />
+          </div>
         </div>
         <div className="rounded-inner border border-neon/25 bg-black/80 p-6">
           <DynamicIsland
@@ -152,10 +154,14 @@ export default function TrustPage() {
                   type="button"
                   aria-expanded={open}
                   onClick={() => setOpenFaq(open ? null : idx)}
-                  className="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white"
+                  className="flex w-full items-start justify-between gap-3 px-6 py-4 text-left text-sm font-semibold text-white"
                 >
-                  {item.q}
-                  <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }}>
+                  <span className="pr-2">{item.q}</span>
+                  <motion.span
+                    animate={{ rotate: open ? 45 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="mt-0.5 shrink-0"
+                  >
                     <Plus className="h-4 w-4 text-neon" />
                   </motion.span>
                 </button>

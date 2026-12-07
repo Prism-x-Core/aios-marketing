@@ -77,7 +77,7 @@ export const PRICING_TIERS: PricingTier[] = [
     yearlyPrice: "$0",
     description: "Try instant local OS control on a single Windows workstation.",
     badge: "available",
-    cta: "Download Free Alpha",
+    cta: "Download Windows Alpha",
     ctaHref: "/download",
     features: [
       "1 Windows device",

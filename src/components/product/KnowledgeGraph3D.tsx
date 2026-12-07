@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls, Html, Line } from "@react-three/drei";
+import { OrbitControls, Line } from "@react-three/drei";
 import { useInView, useReducedMotion } from "framer-motion";
 
 interface GraphNode {
@@ -31,20 +31,27 @@ const EDGES: Array<[number, number]> = [
   [2, 4],
 ];
 
-function NodeMesh({ node }: { node: GraphNode }) {
+function NodeMesh({
+  node,
+  hovered,
+  onHover,
+}: {
+  node: GraphNode;
+  hovered: boolean;
+  onHover: (label: string | null) => void;
+}) {
   const { invalidate } = useThree();
-  const [hovered, setHovered] = useState(false);
 
   return (
     <group position={node.pos}>
       <mesh
         scale={hovered ? 1.25 : 1}
         onPointerOver={() => {
-          setHovered(true);
+          onHover(node.label);
           invalidate();
         }}
         onPointerOut={() => {
-          setHovered(false);
+          onHover(null);
           invalidate();
         }}
       >
@@ -57,18 +64,17 @@ function NodeMesh({ node }: { node: GraphNode }) {
           metalness={0.4}
         />
       </mesh>
-      {hovered && (
-        <Html distanceFactor={8} position={[0, node.size + 0.25, 0]} center>
-          <div className="pointer-events-none whitespace-nowrap rounded-full border border-neon bg-black/95 px-2.5 py-0.5 font-mono text-xs text-neon shadow-neon">
-            {node.label}
-          </div>
-        </Html>
-      )}
     </group>
   );
 }
 
-function GraphScene() {
+function GraphScene({
+  hoveredLabel,
+  onHover,
+}: {
+  hoveredLabel: string | null;
+  onHover: (label: string | null) => void;
+}) {
   const { invalidate } = useThree();
 
   return (
@@ -87,7 +93,12 @@ function GraphScene() {
         />
       ))}
       {NODES.map((n) => (
-        <NodeMesh key={n.id} node={n} />
+        <NodeMesh
+          key={n.id}
+          node={n}
+          hovered={hoveredLabel === n.label}
+          onHover={onHover}
+        />
       ))}
       <OrbitControls enableZoom={false} onChange={() => invalidate()} />
     </>
@@ -119,6 +130,7 @@ export default function KnowledgeGraph3D() {
   const inView = useInView(containerRef, { once: true, amount: "some" });
   const reduced = useReducedMotion();
   const [fallback, setFallback] = useState(false);
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
 
   useEffect(() => {
     const isCoarse = window.matchMedia("(pointer: coarse)").matches;
@@ -136,11 +148,16 @@ export default function KnowledgeGraph3D() {
     <div
       ref={containerRef}
       data-cursor="Drag"
-      className="h-[340px] w-full overflow-hidden rounded-inner border border-neon/25 bg-black/85"
+      className="relative h-[340px] w-full overflow-hidden rounded-inner border border-neon/25 bg-black/85"
     >
+      {hoveredLabel && (
+        <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-neon bg-black/95 px-3 py-1 font-mono text-xs text-neon shadow-neon">
+          {hoveredLabel}
+        </div>
+      )}
       {inView ? (
         <Canvas frameloop="demand" camera={{ position: [0, 0.5, 5.4], fov: 46 }} dpr={[1, 1.5]}>
-          <GraphScene />
+          <GraphScene hoveredLabel={hoveredLabel} onHover={setHoveredLabel} />
         </Canvas>
       ) : (
         <StaticGraphFallback />

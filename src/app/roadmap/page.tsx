@@ -8,6 +8,7 @@ export const metadata = {
 const COLUMNS = [
   {
     title: "Available Now",
+    horizon: "Now",
     badge: "available" as const,
     items: [
       { name: "Windows Desktop Dual-Surface HUD", desc: "Always-on-top Dynamic Island + Mission Control Hub." },
@@ -18,6 +19,7 @@ const COLUMNS = [
   },
   {
     title: "In Development",
+    horizon: "H1",
     badge: "in-dev" as const,
     items: [
       { name: "Unified Device Mesh (P2P)", desc: "Encrypted WebRTC cross-device clipboard, screen teleport, and remote task dispatch." },
@@ -27,6 +29,7 @@ const COLUMNS = [
   },
   {
     title: "Planned",
+    horizon: "Later",
     badge: "planned" as const,
     items: [
       { name: "macOS Native Backend", desc: "AXUIElement, CGEvent, and ScreenCaptureKit implementation behind OsAutomation." },
@@ -41,8 +44,8 @@ export default function RoadmapPage() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-3xl space-y-4">
         <p className="font-mono text-xs uppercase tracking-widest text-neon">Transparent Engineering</p>
-        <h1 className="heading-display text-4xl font-extrabold sm:text-5xl">
-          Product <span className="text-neon">Roadmap</span>
+        <h1 className="heading-display heading-hero font-bold">
+          Product <span className="accent-serif">Roadmap</span>
         </h1>
         <p className="text-base text-ink-body">
           We separate shipped reality from active work. Windows Desktop + Local PC Control is
@@ -50,18 +53,23 @@ export default function RoadmapPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+      <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
         {COLUMNS.map((col) => (
-          <div key={col.title} className="glass-card rounded-card p-6">
+          <div key={col.title} className="glass-card flex h-full flex-col rounded-card p-6">
             <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
-              <h2 className="heading-display text-lg font-bold">{col.title}</h2>
+              <div className="flex items-center gap-2">
+                <h2 className="heading-display text-lg font-bold">{col.title}</h2>
+                <span className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-xs text-ink-muted">
+                  {col.horizon}
+                </span>
+              </div>
               <StatusBadge status={col.badge} />
             </div>
-            <div className="space-y-4">
+            <div className="flex-1 space-y-4">
               {col.items.map((item) => (
                 <div key={item.name} className="rounded-inner border border-white/10 bg-black/70 p-4">
                   <h3 className="text-sm font-bold text-white">{item.name}</h3>
-                  <p className="mt-1.5 text-xs text-ink-body">{item.desc}</p>
+                  <p className="mt-1.5 text-sm text-ink-body">{item.desc}</p>
                 </div>
               ))}
             </div>

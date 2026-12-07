@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { MagneticButton } from "@/components/fx/MagneticButton";
 import { GlassXWatermark } from "@/components/brand/CircuitMotifs";
 
 export const metadata = {
@@ -23,13 +22,13 @@ const TEAM = [
 
 export default function AboutPage() {
   return (
-    <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <GlassXWatermark className="right-0 top-12 h-72 w-72" />
+    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
+      <GlassXWatermark className="right-0 top-12 hidden h-72 w-72 sm:block" />
 
       <div className="relative z-10 max-w-3xl space-y-5">
         <p className="font-mono text-xs uppercase tracking-widest text-neon">About Prism</p>
-        <h1 className="heading-display text-4xl font-extrabold sm:text-5xl">
-          Building the <span className="text-neon">Post-Chatbot</span> Operating Layer
+        <h1 className="heading-display heading-hero font-bold">
+          Building the <span className="accent-serif">Post-Chatbot</span> Operating Layer
         </h1>
         <p className="text-base text-ink-body">
           We started Prism because copying answers out of browser chat windows felt like a
@@ -52,7 +51,10 @@ export default function AboutPage() {
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((m) => (
             <div key={m.name} className="glass-card rounded-card p-6 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-neon bg-surface-deep/50 font-display text-lg font-bold text-white shadow-neon">
+              <div
+                aria-hidden="true"
+                className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-neon bg-surface-deep/50 font-display text-lg font-bold text-white shadow-neon"
+              >
                 {m.initials}
               </div>
               <h3 className="mt-4 text-base font-bold text-white">{m.name}</h3>
@@ -69,9 +71,7 @@ export default function AboutPage() {
             Looking for Rust Win32/macOS systems engineers and ambient UI builders.
           </p>
         </div>
-        <Link href="/contact">
-          <Button>Get in touch</Button>
-        </Link>
+        <MagneticButton href="/contact">Get in touch</MagneticButton>
       </section>
     </div>
   );

@@ -9,7 +9,7 @@ import { SpotlightCard } from "@/components/fx/SpotlightCard";
 import { MagneticButton } from "@/components/fx/MagneticButton";
 import { GlowRing } from "@/components/fx/GlowRing";
 import { ScrambleText } from "@/components/fx/ScrambleText";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
 
 const COMPARISON_ROWS = [
   { feature: "Windows Desktop + Local PC Control", free: true, personal: true, pro: true, team: true },
@@ -21,8 +21,24 @@ const COMPARISON_ROWS = [
   { feature: "Shared Knowledge Graph & SSO/SAML", free: false, personal: false, pro: false, team: true },
 ];
 
+const PRICING_FAQS = [
+  {
+    q: "How does billing work on yearly plans?",
+    a: "Yearly plans are billed annually upfront at roughly 17% off the monthly rate. Free Explorer stays $0 forever.",
+  },
+  {
+    q: "What counts as a cloud-planned action?",
+    a: "Tier-0 local controls (audio, media, window snap, app launch) run deterministically on-device with zero cloud calls and are unlimited on every plan. Cloud-planned actions apply only when multi-step LLM planning is needed.",
+  },
+  {
+    q: "Are Device Mesh and 24/7 Background Agents live today?",
+    a: "Windows Desktop + Local PC Control is Available Now (Alpha). Android/iOS Mesh and 24/7 Background Agents are In Active Development and included as they ship.",
+  },
+];
+
 export default function PricingPage() {
   const [yearly, setYearly] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
     <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -110,7 +126,13 @@ export default function PricingPage() {
                     </motion.span>
                   </AnimatePresence>
                   <span className="text-xs text-ink-muted">
-                    {tier.id === "team" ? "/ seat / mo" : "/ mo"}
+                    {tier.id === "team"
+                      ? yearly
+                        ? "/ seat / mo, billed annually"
+                        : "/ seat / mo"
+                      : yearly && tier.yearlyPrice !== "$0"
+                        ? "/ mo, billed annually"
+                        : "/ mo"}
                   </span>
                 </div>
 
@@ -140,8 +162,12 @@ export default function PricingPage() {
         })}
       </div>
 
-      <section className="glass-card mt-20 overflow-x-auto rounded-card p-6">
-        <h2 className="heading-display mb-6 text-xl font-medium">Full Feature Comparison</h2>
+      <section className="glass-card mt-20 rounded-card p-6">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <h2 className="heading-display text-xl font-medium">Full Feature Comparison</h2>
+          <span className="font-mono text-xs text-neon sm:hidden">Swipe to compare →</span>
+        </div>
+        <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-white/10 font-mono text-xs text-neon">
@@ -173,6 +199,53 @@ export default function PricingPage() {
             ))}
           </tbody>
         </table>
+        </div>
+      </section>
+
+      {/* Pricing FAQ */}
+      <section className="mt-16">
+        <h2 className="heading-display mb-6 text-2xl font-medium">Pricing FAQ</h2>
+        <div className="space-y-3">
+          {PRICING_FAQS.map((item, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={item.q} className="glass-card overflow-hidden rounded-card">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setOpenFaq(open ? null : idx)}
+                  className="flex w-full items-start justify-between gap-3 px-6 py-4 text-left text-sm font-semibold text-white"
+                >
+                  <span className="pr-2">{item.q}</span>
+                  <Plus className={`mt-0.5 h-4 w-4 shrink-0 text-neon transition-transform duration-200 ${open ? "rotate-45" : ""}`} />
+                </button>
+                {open && (
+                  <div className="border-t border-white/10 px-6 py-4 text-sm text-ink-body">
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="glass-card mt-16 flex flex-col items-start justify-between gap-6 rounded-card p-8 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="heading-display text-xl font-medium">Ready to start on Windows?</h2>
+          <p className="mt-1 text-sm text-ink-body">
+            Try Free Explorer locally or talk with our team about Workspace deployments.
+          </p>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <MagneticButton href="/download" variant="primary" className="w-full sm:w-auto">
+            Download Windows Alpha
+          </MagneticButton>
+          <MagneticButton href="/contact" variant="secondary" className="w-full sm:w-auto">
+            Contact sales
+          </MagneticButton>
+        </div>
       </section>
     </div>
   );

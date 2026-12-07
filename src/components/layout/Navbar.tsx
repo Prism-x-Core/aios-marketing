@@ -20,6 +20,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const isAuth = pathname === "/login";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -90,51 +91,59 @@ export function Navbar() {
         >
           <PrismxLogo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
-            {NAV_LINKS.map((item) => {
-              const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "relative py-1 text-sm transition-colors hover:text-neon",
-                    active ? "font-medium text-neon" : "text-ink-body"
-                  )}
-                >
-                  {item.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-underline"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-neon"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+          {isAuth ? (
+            <Link href="/" className="font-mono text-xs text-neon hover:underline">
+              ← Back to home
+            </Link>
+          ) : (
+            <>
+              <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+                {NAV_LINKS.map((item) => {
+                  const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={cn(
+                        "relative py-1 text-sm transition-colors hover:text-neon",
+                        active ? "font-medium text-neon" : "text-ink-body"
+                      )}
+                    >
+                      {item.label}
+                      {active && (
+                        <motion.span
+                          layoutId="nav-active-underline"
+                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                          className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-neon"
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <MagneticButton href="/login" variant="ghost" size="sm">
-              Log in
-            </MagneticButton>
-            <MagneticButton href="/download" variant="primary" size="sm">
-              <Download className="h-3.5 w-3.5" />
-              Download Windows Alpha
-            </MagneticButton>
-          </div>
+              <div className="hidden items-center gap-3 lg:flex">
+                <MagneticButton href="/login" variant="ghost" size="sm">
+                  Log in
+                </MagneticButton>
+                <MagneticButton href="/download" variant="primary" size="sm">
+                  <Download className="h-3.5 w-3.5" />
+                  Download Windows Alpha
+                </MagneticButton>
+              </div>
 
-          <button
-            type="button"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-dialog"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neon/30 bg-black/60 text-white lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+              <button
+                type="button"
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-dialog"
+                onClick={() => setMobileOpen((v) => !v)}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-neon/30 bg-black/60 text-white lg:hidden"
+              >
+                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </>
+          )}
         </div>
       </header>
 

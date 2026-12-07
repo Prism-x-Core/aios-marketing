@@ -30,6 +30,14 @@ export default function DownloadPage() {
             <Monitor className="h-6 w-6 text-neon" />
             <h2 className="heading-display text-2xl font-bold">Windows Desktop + Local PC Control</h2>
           </div>
+          <div className="lg:hidden">
+            <a href="#install-steps">
+              <Button size="lg" className="w-full">
+                <Download className="h-4 w-4" />
+                Get the Alpha (waitlist / instructions)
+              </Button>
+            </a>
+          </div>
           <p className="text-sm text-ink-body">
             Includes the Electron Dual-Surface HUD (Dynamic Island + Mission Control Hub), Rust
             Win32/UIA Sidecar (<span className="font-mono text-white">aios-host.exe</span>), and
@@ -49,20 +57,17 @@ export default function DownloadPage() {
               <p className="mt-1 text-white">Windows 11 · 8GB+ RAM</p>
             </div>
           </div>
-          <p className="break-all font-mono text-[11px] text-ink-muted">
-            SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-          </p>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="hidden flex-col gap-3 lg:flex">
           <a href="#install-steps">
             <Button size="lg" className="w-full">
               <Download className="h-4 w-4" />
-              Download Windows Alpha
+              Get the Alpha (waitlist / instructions)
             </Button>
           </a>
-          <p className="text-center font-mono text-[11px] text-ink-muted">
-            Signed build · Free Explorer tier included
+          <p className="text-center font-mono text-xs text-ink-muted">
+            Free Explorer tier · Instructions below
           </p>
         </div>
       </section>
