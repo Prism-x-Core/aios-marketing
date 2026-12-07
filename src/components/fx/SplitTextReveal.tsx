@@ -23,6 +23,7 @@ export function SplitTextReveal({
 }: SplitTextRevealProps) {
   const reduced = useReducedMotion();
   const words = text.split(" ");
+  const isHero = Tag === "h1";
 
   return (
     <Tag className={cn("heading-display", className)}>
@@ -34,12 +35,13 @@ export function SplitTextReveal({
         return (
           <motion.span
             key={`${word}-${idx}`}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 40, filter: "blur(10px)" }}
-            whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.2 }}
+            initial={reduced ? false : { opacity: 0, y: 24 }}
+            animate={isHero ? { opacity: 1, y: 0 } : undefined}
+            whileInView={isHero ? undefined : { opacity: 1, y: 0 }}
+            viewport={isHero ? undefined : { once: true, amount: "some" }}
             transition={{
-              duration: 0.75,
-              delay: delay + idx * MOTION_STAGGER,
+              duration: 0.55,
+              delay: delay + idx * Math.min(MOTION_STAGGER, 0.045),
               ease: MOTION_EASE,
             }}
             className={cn(

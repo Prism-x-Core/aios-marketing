@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { fadeUp } from "@/lib/motion";
@@ -19,17 +19,34 @@ export function SpotlightCard({
   tilt3d = false,
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [mouse, setMouse] = useState({ x: -200, y: -200, rx: 0, ry: 0, active: false });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduced || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const rx = tilt3d ? ((y / rect.height) - 0.5) * -10 : 0;
-    const ry = tilt3d ? ((x / rect.width) - 0.5) * 10 : 0;
-    setMouse({ x, y, rx, ry, active: true });
+
+    if (spotRef.current) {
+      spotRef.current.style.opacity = "1";
+      spotRef.current.style.background = `radial-gradient(340px circle at ${x}px ${y}px, rgba(0, 255, 106, 0.14), transparent 65%)`;
+    }
+
+    if (tilt3d) {
+      const rx = ((y / rect.height) - 0.5) * -8;
+      const ry = ((x / rect.width) - 0.5) * 8;
+      ref.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
+    }
+  };
+
+  const handleLeave = () => {
+    if (spotRef.current) {
+      spotRef.current.style.opacity = "0";
+    }
+    if (tilt3d && ref.current) {
+      ref.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
+    }
   };
 
   return (
@@ -38,31 +55,17 @@ export function SpotlightCard({
       variants={fadeUp}
       data-cursor={cursorLabel}
       onMouseMove={handleMove}
-      onMouseLeave={() => setMouse((m) => ({ ...m, rx: 0, ry: 0, active: false }))}
-      animate={
-        reduced
-          ? undefined
-          : {
-              rotateX: mouse.rx,
-              rotateY: mouse.ry,
-              scale: mouse.active ? 1.015 : 1,
-            }
-      }
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-      style={tilt3d ? { transformStyle: "preserve-3d", perspective: 900 } : undefined}
+      onMouseLeave={handleLeave}
       className={cn(
-        "glass-card relative overflow-hidden rounded-card transition-colors duration-300 hover:border-neon/55",
+        "glass-card relative overflow-hidden rounded-card transition-[transform,border-color] duration-200 ease-out hover:border-neon/55",
         className
       )}
     >
-      {/* Cursor-following radial spotlight */}
-      {!reduced && mouse.active && (
+      {!reduced && (
         <div
+          ref={spotRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(360px circle at ${mouse.x}px ${mouse.y}px, rgba(0, 255, 106, 0.14), transparent 65%)`,
-          }}
+          className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-200"
         />
       )}
       <div className="relative z-10">{children}</div>

@@ -203,7 +203,7 @@ export default function HomePage() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
           className="grid gap-6 md:grid-cols-3"
         >
           <SpotlightCard className="p-6" cursorLabel="View">
@@ -352,7 +352,7 @@ export default function HomePage() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: "some" }}
           className="grid gap-4 lg:grid-cols-5"
         >
           {CASCADE_TIERS.map((t) => (
@@ -393,7 +393,7 @@ export default function HomePage() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           {[
@@ -431,7 +431,7 @@ export default function HomePage() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           {PRICING_TIERS.map((tier) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 
 export function CustomCursor() {
@@ -8,6 +8,8 @@ export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
   const [isPointerTarget, setIsPointerTarget] = useState(false);
+  const lastLabelRef = useRef<string | null>(null);
+  const lastPointerRef = useRef(false);
 
   const sx = useSpring(-100, { stiffness: 450, damping: 32 });
   const sy = useSpring(-100, { stiffness: 450, damping: 32 });
@@ -28,8 +30,17 @@ export function CustomCursor() {
 
       const target = e.target as HTMLElement | null;
       const labelled = target?.closest("[data-cursor]") as HTMLElement | null;
-      setHoverLabel(labelled?.getAttribute("data-cursor") || null);
-      setIsPointerTarget(Boolean(target?.closest("a,button,input,select,textarea,[role='button']")));
+      const nextLabel = labelled?.getAttribute("data-cursor") || null;
+      const nextPointer = Boolean(target?.closest("a,button,input,select,textarea,[role='button']"));
+
+      if (nextLabel !== lastLabelRef.current) {
+        lastLabelRef.current = nextLabel;
+        setHoverLabel(nextLabel);
+      }
+      if (nextPointer !== lastPointerRef.current) {
+        lastPointerRef.current = nextPointer;
+        setIsPointerTarget(nextPointer);
+      }
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
@@ -53,7 +64,7 @@ export function CustomCursor() {
           marginTop: hoverLabel ? -32 : isPointerTarget ? -20 : -13,
         }}
         transition={{ type: "spring", stiffness: 280, damping: 24 }}
-        className="fixed flex items-center justify-center rounded-full border border-neon/60 bg-neon/5 backdrop-blur-[1px]"
+        className="fixed flex items-center justify-center rounded-full border border-neon/60 bg-neon/5"
       >
         {hoverLabel && (
           <span className="font-mono text-[10px] uppercase tracking-wider text-neon">
