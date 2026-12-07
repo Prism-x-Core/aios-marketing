@@ -9,6 +9,8 @@ import { SpotlightCard } from "@/components/fx/SpotlightCard";
 import { MagneticButton } from "@/components/fx/MagneticButton";
 import { GlowRing } from "@/components/fx/GlowRing";
 import { ScrambleText } from "@/components/fx/ScrambleText";
+import { SectionDivider } from "@/components/fx/CircuitLine";
+import { RevealGroup, RevealItem } from "@/components/fx/RevealGroup";
 import { Check, Minus, Plus } from "lucide-react";
 
 const COMPARISON_ROWS = [
@@ -41,8 +43,9 @@ export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl text-center">
+    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
+      <GlowRing className="-top-40 left-[-10%] h-[540px] w-[540px] opacity-35" />
+      <div className="relative z-10 mx-auto max-w-3xl text-center">
         <ScrambleText text="THE CAPABILITY LADDER" className="tech-label" />
         <SplitTextReveal
           as="h1"
@@ -87,14 +90,21 @@ export default function PricingPage() {
         </div>
       </div>
 
-      <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {PRICING_TIERS.map((tier) => {
+      <RevealGroup className="mt-12 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {PRICING_TIERS.map((tier, idx) => {
           const price = yearly ? tier.yearlyPrice : tier.monthlyPrice;
+          const tierBorders = [
+            "border-l-2 border-l-white/30",
+            "border-l-2 border-l-sky-400/80",
+            "border-neon border-l-2 border-l-neon shadow-neon-strong",
+            "border-l-2 border-l-amber-400/80",
+          ];
           return (
-            <SpotlightCard
-              key={tier.id}
-              className={`h-full p-6 ${tier.popular ? "border-neon shadow-neon-strong" : ""}`}
-            >
+            <RevealItem key={tier.id} className="h-full">
+              <SpotlightCard
+                className={`h-full p-6 ${tierBorders[idx % tierBorders.length]}`}
+                tilt3d
+              >
               <div className="relative z-10 flex flex-1 flex-col">
                 {/* Fixed-height badge row so prices align across all 4 cards */}
                 <div className="mb-2 flex min-h-[26px] items-center justify-between gap-2">
@@ -156,12 +166,15 @@ export default function PricingPage() {
                   </MagneticButton>
                 </div>
               </div>
-            </SpotlightCard>
+              </SpotlightCard>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
 
-      <section className="glass-card mt-20 rounded-card p-6">
+      <SectionDivider className="my-14" />
+
+      <section className="glass-card rounded-card p-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 className="heading-display text-xl font-medium">Full Feature Comparison</h2>
           <span className="font-mono text-xs text-neon sm:hidden">Swipe to compare →</span>

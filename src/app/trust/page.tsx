@@ -7,8 +7,10 @@ import { StatusBadge } from "@/components/ui/badge";
 import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
 import { SpotlightCard } from "@/components/fx/SpotlightCard";
 import { ScrambleText } from "@/components/fx/ScrambleText";
-import { SectionDivider } from "@/components/fx/CircuitLine";
+import { CircuitLine, SectionDivider } from "@/components/fx/CircuitLine";
+import { GlowRing } from "@/components/fx/GlowRing";
 import { MagneticButton } from "@/components/fx/MagneticButton";
+import { RevealGroup, RevealItem } from "@/components/fx/RevealGroup";
 import {
   ShieldAlert,
   Lock,
@@ -24,10 +26,10 @@ import {
 import { MOTION_EASE } from "@/lib/motion";
 
 const TRUST_PILLARS = [
-  { icon: ShieldCheck, label: "TRUST GATE", value: "Approve / Cancel on Risk" },
-  { icon: EyeOff, label: "SURFACE GUARD", value: "Passwords & Banking Blocked" },
-  { icon: OctagonX, label: "PANIC KILL", value: "Instant Human-Interrupt Yield" },
-  { icon: Database, label: "LOCAL VAULT", value: "SQLite WAL + EV-U01 Redaction" },
+  { icon: ShieldCheck, label: "TRUST GATE", value: "Approve / Cancel on Risk", border: "border-l-amber-400/80", color: "text-amber-300" },
+  { icon: EyeOff, label: "SURFACE GUARD", value: "Passwords & Banking Blocked", border: "border-l-sky-400/80", color: "text-sky-300" },
+  { icon: OctagonX, label: "PANIC KILL", value: "Instant Human-Interrupt Yield", border: "border-l-rose-400/80", color: "text-rose-300" },
+  { icon: Database, label: "LOCAL VAULT", value: "SQLite WAL + EV-U01 Redaction", border: "border-l-neon", color: "text-neon" },
 ];
 
 const SECURITY_FAQS = [
@@ -54,8 +56,10 @@ export default function TrustPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
+      <GlowRing className="-top-40 right-[-10%] h-[540px] w-[540px] opacity-35" />
+
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
         <MagneticButton href="/" variant="ghost" size="sm">
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to home
@@ -63,7 +67,7 @@ export default function TrustPage() {
         <StatusBadge status="available" />
       </div>
 
-      <div className="mt-6 max-w-3xl space-y-4">
+      <div className="relative z-10 mt-6 max-w-3xl space-y-4">
         <ScrambleText text="ZERO-TRUST ARCHITECTURE" className="tech-label" />
         <SplitTextReveal
           as="h1"
@@ -78,22 +82,24 @@ export default function TrustPage() {
       </div>
 
       {/* Trust Pillars Strip */}
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup className="relative z-10 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TRUST_PILLARS.map((p) => (
-          <div key={p.label} className="glass-card flex items-center gap-3 rounded-card px-5 py-4">
-            <p.icon className="h-5 w-5 shrink-0 text-neon" />
-            <div>
-              <p className="font-mono text-xs text-neon">{p.label}</p>
-              <p className="mt-0.5 text-sm font-semibold text-white">{p.value}</p>
+          <RevealItem key={p.label}>
+            <div className={`glass-card flex items-center gap-3 rounded-card border-l-2 ${p.border} px-5 py-4`}>
+              <p.icon className={`h-5 w-5 shrink-0 ${p.color}`} />
+              <div>
+                <p className={`font-mono text-xs ${p.color}`}>{p.label}</p>
+                <p className="mt-0.5 text-sm font-semibold text-white">{p.value}</p>
+              </div>
             </div>
-          </div>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
 
       {/* Interactive Action Gate Demo */}
-      <section className="glass-card mt-12 grid gap-8 rounded-card border-l-2 border-l-neon p-6 sm:p-8 lg:grid-cols-2 lg:items-center">
+      <section className="glass-card mt-12 grid gap-8 rounded-card border-l-2 border-l-amber-400/80 p-6 sm:p-8 lg:grid-cols-2 lg:items-center">
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-neon/35 bg-surface-deep/50 px-3 py-1 font-mono text-xs text-neon">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-950/35 px-3 py-1 font-mono text-xs text-amber-300">
             <ShieldAlert className="h-3.5 w-3.5" />
             INTERACTIVE ACTION GATE
           </div>
@@ -140,63 +146,73 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <SectionDivider />
+      <CircuitLine className="my-10 opacity-70" />
 
-      <section className="mt-10 grid gap-6 md:grid-cols-2">
-        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs text-neon">SURFACE GUARD</span>
-            <EyeOff className="h-5 w-5 text-neon" />
-          </div>
-          <h3 className="mt-4 text-lg font-bold text-white">Blocked Sensitive Surfaces</h3>
-          <p className="mt-2 text-sm text-ink-body">
-            Password managers (<span className="font-mono text-white">1Password, Bitwarden, KeePass</span>),
-            Incognito/InPrivate windows, Windows Security credential prompts, and banking domains
-            (<span className="font-mono text-white">chase.com, paypal.com, wellsfargo.com</span>) are
-            hard-blocked from input injection and redacted from traces.
-          </p>
-        </SpotlightCard>
+      <RevealGroup className="grid gap-6 md:grid-cols-2">
+        <RevealItem>
+          <SpotlightCard className="h-full border-l-2 border-l-sky-400/80 p-6" tilt3d>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-sky-300">SURFACE GUARD</span>
+              <EyeOff className="h-5 w-5 text-sky-300" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold text-white">Blocked Sensitive Surfaces</h3>
+            <p className="mt-2 text-sm text-ink-body">
+              Password managers (<span className="font-mono text-white">1Password, Bitwarden, KeePass</span>),
+              Incognito/InPrivate windows, Windows Security credential prompts, and banking domains
+              (<span className="font-mono text-white">chase.com, paypal.com, wellsfargo.com</span>) are
+              hard-blocked from input injection and redacted from traces.
+            </p>
+          </SpotlightCard>
+        </RevealItem>
 
-        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs text-neon">LEASE CONTROL</span>
-            <OctagonX className="h-5 w-5 text-neon" />
-          </div>
-          <h3 className="mt-4 text-lg font-bold text-white">Human-Interrupt Yield &amp; Panic Kill</h3>
-          <p className="mt-2 text-sm text-ink-body">
-            Before every <span className="font-mono text-white">SendInput</span> call, Rust re-checks
-            that the foreground HWND matches the active lease target. Moving your mouse or pressing
-            the panic hotkey yields the lease immediately.
-          </p>
-        </SpotlightCard>
+        <RevealItem>
+          <SpotlightCard className="h-full border-l-2 border-l-rose-400/80 p-6" tilt3d>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-rose-300">LEASE CONTROL</span>
+              <OctagonX className="h-5 w-5 text-rose-300" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold text-white">Human-Interrupt Yield &amp; Panic Kill</h3>
+            <p className="mt-2 text-sm text-ink-body">
+              Before every <span className="font-mono text-white">SendInput</span> call, Rust re-checks
+              that the foreground HWND matches the active lease target. Moving your mouse or pressing
+              the panic hotkey yields the lease immediately.
+            </p>
+          </SpotlightCard>
+        </RevealItem>
 
-        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs text-neon">LOCAL VAULT</span>
-            <Database className="h-5 w-5 text-neon" />
-          </div>
-          <h3 className="mt-4 text-lg font-bold text-white">Local Brain Vault</h3>
-          <p className="mt-2 text-sm text-ink-body">
-            Your personal facts, execution patterns, and memory graph live on your PC in SQLite WAL
-            + FTS5 (<span className="font-mono text-white">AppData\Local\AIOS</span>) — never sold or
-            used to train public models.
-          </p>
-        </SpotlightCard>
+        <RevealItem>
+          <SpotlightCard className="h-full border-l-2 border-l-neon p-6" tilt3d>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-neon">LOCAL VAULT</span>
+              <Database className="h-5 w-5 text-neon" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold text-white">Local Brain Vault</h3>
+            <p className="mt-2 text-sm text-ink-body">
+              Your personal facts, execution patterns, and memory graph live on your PC in SQLite WAL
+              + FTS5 (<span className="font-mono text-white">AppData\Local\AIOS</span>) — never sold or
+              used to train public models.
+            </p>
+          </SpotlightCard>
+        </RevealItem>
 
-        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs text-neon">AUDIT LEDGER</span>
-            <ScrollText className="h-5 w-5 text-neon" />
-          </div>
-          <h3 className="mt-4 text-lg font-bold text-white">Immutable Audit Ledger</h3>
-          <p className="mt-2 text-sm text-ink-body">
-            Every proposed, confirmed, denied, or executed action is recorded with timestamps,
-            risk tier, and hash-chained verification in your Audit Ledger.
-          </p>
-        </SpotlightCard>
-      </section>
+        <RevealItem>
+          <SpotlightCard className="h-full border-l-2 border-l-amber-400/80 p-6" tilt3d>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-amber-300">AUDIT LEDGER</span>
+              <ScrollText className="h-5 w-5 text-amber-300" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold text-white">Immutable Audit Ledger</h3>
+            <p className="mt-2 text-sm text-ink-body">
+              Every proposed, confirmed, denied, or executed action is recorded with timestamps,
+              risk tier, and hash-chained verification in your Audit Ledger.
+            </p>
+          </SpotlightCard>
+        </RevealItem>
+      </RevealGroup>
 
-      <section className="mt-16">
+      <SectionDivider className="my-12" />
+
+      <section>
         <div className="mb-6 flex items-center gap-2">
           <Lock className="h-5 w-5 text-neon" />
           <h2 className="heading-display text-2xl font-medium">Security FAQ</h2>

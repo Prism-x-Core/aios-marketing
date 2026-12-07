@@ -7,10 +7,20 @@ import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
 import { SpotlightCard } from "@/components/fx/SpotlightCard";
 import { ScrambleText } from "@/components/fx/ScrambleText";
 import { MagneticButton } from "@/components/fx/MagneticButton";
+import { GlowRing } from "@/components/fx/GlowRing";
+import { CircuitLine, SectionDivider } from "@/components/fx/CircuitLine";
+import { RevealGroup, RevealItem } from "@/components/fx/RevealGroup";
 import { StatusBadge } from "@/components/ui/badge";
 import { Search, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const CATEGORIES = ["All", "Product", "Safety", "Engineering", "Architecture"] as const;
+
+const CAT_STYLES: Record<string, { border: string; pill: string }> = {
+  Product: { border: "border-l-neon", pill: "border-neon/35 bg-surface-deep/50 text-neon" },
+  Safety: { border: "border-l-amber-400/80", pill: "border-amber-400/35 bg-amber-950/40 text-amber-300" },
+  Engineering: { border: "border-l-sky-400/80", pill: "border-sky-400/35 bg-sky-950/40 text-sky-300" },
+  Architecture: { border: "border-l-emerald-400/80", pill: "border-emerald-400/35 bg-emerald-950/40 text-emerald-300" },
+};
 
 export default function BlogPage() {
   const [category, setCategory] = useState<string>("All");
@@ -29,7 +39,6 @@ export default function BlogPage() {
     return catMatch && qMatch;
   }, [category, featured, query]);
 
-  // Exclude featured post from the grid so it isn't duplicated
   const filtered = useMemo(() => {
     return BLOG_POSTS.filter((p) => {
       if (featured && p.slug === featured.slug) return false;
@@ -49,8 +58,10 @@ export default function BlogPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
+      <GlowRing className="-top-44 right-[-10%] h-[540px] w-[540px] opacity-35" />
+
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
         <MagneticButton href="/" variant="ghost" size="sm">
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to home
@@ -58,7 +69,7 @@ export default function BlogPage() {
         <StatusBadge status="available" />
       </div>
 
-      <div className="mt-6 max-w-2xl space-y-3">
+      <div className="relative z-10 mt-6 max-w-2xl space-y-3">
         <ScrambleText text="PRISM ENGINEERING & PRODUCT" className="tech-label" />
         <SplitTextReveal
           as="h1"
@@ -72,10 +83,10 @@ export default function BlogPage() {
         </p>
       </div>
 
-      {/* Featured Post (hidden when active filters don't match it) */}
+      {/* Featured Post */}
       {featured && featuredMatches && (
         <Link href={`/blog/${featured.slug}`} className="mt-10 block">
-          <SpotlightCard className="border-l-2 border-l-neon p-6 sm:p-8" cursorLabel="Read">
+          <SpotlightCard className="border-l-2 border-l-neon p-6 sm:p-8" cursorLabel="Read" tilt3d>
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-neon">
               <span className="rounded-full bg-neon px-2.5 py-0.5 font-bold text-black">FEATURED</span>
               <span className="rounded-full border border-neon/35 bg-surface-deep/50 px-2.5 py-0.5">
@@ -99,8 +110,10 @@ export default function BlogPage() {
         </Link>
       )}
 
+      <CircuitLine className="my-8 opacity-65" />
+
       {/* Filter Pills + Search */}
-      <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
@@ -145,30 +158,35 @@ export default function BlogPage() {
             </button>
           </div>
         ) : (
-          <div className="grid items-stretch gap-6 md:grid-cols-3">
-            {paginated.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} className="block h-full">
-                <SpotlightCard className="h-full border-l-2 border-l-neon/60 p-6" cursorLabel="Read">
-                  <div className="flex h-full flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 font-mono text-xs">
-                        <span className="rounded-full border border-neon/30 bg-surface-deep/50 px-2.5 py-0.5 text-neon">
-                          {post.category}
-                        </span>
-                        <span className="text-ink-muted">{post.readTime}</span>
+          <RevealGroup className="grid items-stretch gap-6 md:grid-cols-3">
+            {paginated.map((post) => {
+              const catStyle = CAT_STYLES[post.category] || CAT_STYLES.Product;
+              return (
+                <RevealItem key={post.slug} className="h-full">
+                  <Link href={`/blog/${post.slug}`} className="block h-full">
+                    <SpotlightCard className={`h-full border-l-2 ${catStyle.border} p-6`} cursorLabel="Read" tilt3d>
+                      <div className="flex h-full flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                            <span className={`rounded-full border px-2.5 py-0.5 ${catStyle.pill}`}>
+                              {post.category}
+                            </span>
+                            <span className="text-ink-muted">{post.readTime}</span>
+                          </div>
+                          <h3 className="mt-3 text-lg font-bold text-white">{post.title}</h3>
+                          <p className="mt-2 text-sm text-ink-body">{post.excerpt}</p>
+                        </div>
+                        <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-xs text-ink-muted">
+                          <span>{post.author.name}</span>
+                          <span>{post.date}</span>
+                        </div>
                       </div>
-                      <h3 className="mt-3 text-lg font-bold text-white">{post.title}</h3>
-                      <p className="mt-2 text-sm text-ink-body">{post.excerpt}</p>
-                    </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-xs text-ink-muted">
-                      <span>{post.author.name}</span>
-                      <span>{post.date}</span>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </Link>
-            ))}
-          </div>
+                    </SpotlightCard>
+                  </Link>
+                </RevealItem>
+              );
+            })}
+          </RevealGroup>
         )}
       </div>
 
@@ -208,6 +226,8 @@ export default function BlogPage() {
           </button>
         </nav>
       )}
+
+      <SectionDivider className="my-12" />
     </div>
   );
 }

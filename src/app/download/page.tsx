@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SpotlightCard } from "@/components/fx/SpotlightCard";
+import { GlowRing } from "@/components/fx/GlowRing";
+import { RevealGroup, RevealItem } from "@/components/fx/RevealGroup";
 import { Download, CheckCircle2, Monitor, Smartphone } from "lucide-react";
 
 export default function DownloadPage() {
@@ -73,22 +76,24 @@ export default function DownloadPage() {
       </section>
 
       {/* Waitlist Cards */}
-      <section className="mt-12 grid gap-6 md:grid-cols-3">
+      <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3">
         {[
-          { name: "macOS (Apple Silicon)", detail: "AppKit NSPanel + AXUIElement + ScreenCaptureKit OsAutomation backend." },
-          { name: "Android Mesh Node", detail: "System-wide Overlay Island + AccessibilityService 'Ghost Fingers'." },
-          { name: "iOS Companion", detail: "ActivityKit Dynamic Island Live Activities + Encrypted Mesh Control." },
+          { name: "macOS (Apple Silicon)", border: "border-l-sky-400/80", color: "text-sky-300", detail: "AppKit NSPanel + AXUIElement + ScreenCaptureKit OsAutomation backend." },
+          { name: "Android Mesh Node", border: "border-l-neon", color: "text-neon", detail: "System-wide Overlay Island + AccessibilityService 'Ghost Fingers'." },
+          { name: "iOS Companion", border: "border-l-amber-400/80", color: "text-amber-300", detail: "ActivityKit Dynamic Island Live Activities + Encrypted Mesh Control." },
         ].map((item) => (
-          <div key={item.name} className="glass-card rounded-card p-6">
-            <StatusBadge status="in-dev" />
-            <div className="mt-4 flex items-center gap-2">
-              <Smartphone className="h-5 w-5 text-neon" />
-              <h3 className="font-bold text-white">{item.name}</h3>
-            </div>
-            <p className="mt-2 text-sm text-ink-body">{item.detail}</p>
-          </div>
+          <RevealItem key={item.name} className="h-full">
+            <SpotlightCard className={`h-full border-l-2 ${item.border} p-6`}>
+              <StatusBadge status="in-dev" />
+              <div className="mt-4 flex items-center gap-2">
+                <Smartphone className={`h-5 w-5 ${item.color}`} />
+                <h3 className="font-bold text-white">{item.name}</h3>
+              </div>
+              <p className="mt-2 text-sm text-ink-body">{item.detail}</p>
+            </SpotlightCard>
+          </RevealItem>
         ))}
-      </section>
+      </RevealGroup>
 
       {/* Early Access Signup + Install Steps */}
       <div className="mt-16 grid gap-8 lg:grid-cols-2">

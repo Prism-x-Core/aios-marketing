@@ -3,6 +3,9 @@ import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
 import { SpotlightCard } from "@/components/fx/SpotlightCard";
 import { MagneticButton } from "@/components/fx/MagneticButton";
 import { ScrambleText } from "@/components/fx/ScrambleText";
+import { GlowRing } from "@/components/fx/GlowRing";
+import { CircuitLine, SectionDivider } from "@/components/fx/CircuitLine";
+import { RevealGroup, RevealItem } from "@/components/fx/RevealGroup";
 import {
   CheckCircle2,
   Cpu,
@@ -28,6 +31,7 @@ const COLUMNS = [
     horizon: "NOW · ALPHA",
     badge: "available" as const,
     accentBorder: "border-l-neon",
+    tagColor: "text-neon",
     items: [
       {
         icon: Layers,
@@ -59,7 +63,8 @@ const COLUMNS = [
     title: "In Development",
     horizon: "H1 2027",
     badge: "in-dev" as const,
-    accentBorder: "border-l-amber-400/75",
+    accentBorder: "border-l-amber-400/80",
+    tagColor: "text-amber-300",
     items: [
       {
         icon: Globe,
@@ -85,7 +90,8 @@ const COLUMNS = [
     title: "Planned",
     horizon: "HORIZON",
     badge: "planned" as const,
-    accentBorder: "border-l-white/30",
+    accentBorder: "border-l-sky-400/70",
+    tagColor: "text-sky-300",
     items: [
       {
         icon: Laptop,
@@ -111,8 +117,10 @@ const COLUMNS = [
 
 export default function RoadmapPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
+      <GlowRing className="-top-40 right-[-12%] h-[560px] w-[560px] opacity-40" />
+
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
         <MagneticButton href="/" variant="ghost" size="sm">
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to home
@@ -120,7 +128,7 @@ export default function RoadmapPage() {
         <StatusBadge status="available" />
       </div>
 
-      <div className="mt-6 max-w-3xl space-y-4">
+      <div className="relative z-10 mt-6 max-w-3xl space-y-4">
         <ScrambleText text="TRANSPARENT ENGINEERING" className="tech-label" />
         <SplitTextReveal
           as="h1"
@@ -135,69 +143,81 @@ export default function RoadmapPage() {
       </div>
 
       {/* Summary Horizon Strip */}
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <div className="glass-card flex items-center justify-between rounded-card px-5 py-4">
-          <div>
-            <p className="font-mono text-xs text-neon">SHIPPED NOW</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">4 Core Pillars Live</p>
+      <RevealGroup className="relative z-10 mt-10 grid gap-4 sm:grid-cols-3">
+        <RevealItem>
+          <div className="glass-card flex items-center justify-between rounded-card border-l-2 border-l-neon px-5 py-4">
+            <div>
+              <p className="font-mono text-xs text-neon">SHIPPED NOW</p>
+              <p className="mt-0.5 text-sm font-semibold text-white">4 Core Pillars Live</p>
+            </div>
+            <CheckCircle2 className="h-5 w-5 text-neon" />
           </div>
-          <CheckCircle2 className="h-5 w-5 text-neon" />
-        </div>
-        <div className="glass-card flex items-center justify-between rounded-card px-5 py-4">
-          <div>
-            <p className="font-mono text-xs text-amber-300">IN PROGRESS</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">3 Mesh &amp; Agent Tracks</p>
+        </RevealItem>
+        <RevealItem>
+          <div className="glass-card flex items-center justify-between rounded-card border-l-2 border-l-amber-400/80 px-5 py-4">
+            <div>
+              <p className="font-mono text-xs text-amber-300">IN PROGRESS</p>
+              <p className="mt-0.5 text-sm font-semibold text-white">3 Mesh &amp; Agent Tracks</p>
+            </div>
+            <Clock className="h-5 w-5 text-amber-300" />
           </div>
-          <Clock className="h-5 w-5 text-amber-300" />
-        </div>
-        <div className="glass-card flex items-center justify-between rounded-card px-5 py-4">
-          <div>
-            <p className="font-mono text-xs text-ink-muted">NEXT HORIZON</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">3 Platform Expansions</p>
+        </RevealItem>
+        <RevealItem>
+          <div className="glass-card flex items-center justify-between rounded-card border-l-2 border-l-sky-400/75 px-5 py-4">
+            <div>
+              <p className="font-mono text-xs text-sky-300">NEXT HORIZON</p>
+              <p className="mt-0.5 text-sm font-semibold text-white">3 Platform Expansions</p>
+            </div>
+            <Sparkles className="h-5 w-5 text-sky-300" />
           </div>
-          <Sparkles className="h-5 w-5 text-ink-body" />
-        </div>
-      </div>
+        </RevealItem>
+      </RevealGroup>
+
+      <CircuitLine className="my-8 opacity-70" />
 
       {/* 3 Equal-Height Roadmap Columns */}
-      <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3">
+      <RevealGroup className="grid items-stretch gap-6 lg:grid-cols-3">
         {COLUMNS.map((col) => (
-          <SpotlightCard key={col.title} className="h-full p-6">
-            <div className="flex h-full flex-col">
-              <div className="mb-6 space-y-3 border-b border-white/10 pb-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 font-mono text-xs text-ink-muted">
-                    {col.horizon}
-                  </span>
-                  <StatusBadge status={col.badge} />
-                </div>
-                <h2 className="heading-display text-2xl font-bold text-white">{col.title}</h2>
-              </div>
-
-              <div className="flex-1 space-y-4">
-                {col.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className={`rounded-inner border border-white/10 border-l-2 ${col.accentBorder} bg-black/75 p-4 transition-colors hover:border-neon/35`}
-                  >
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neon">
-                        <item.icon className="h-3.5 w-3.5" />
-                        {item.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-white">{item.name}</h3>
-                    <p className="mt-1.5 text-sm text-ink-body">{item.desc}</p>
+          <RevealItem key={col.title} className="h-full">
+            <SpotlightCard className="h-full p-6" tilt3d>
+              <div className="flex h-full flex-col">
+                <div className="mb-6 space-y-3 border-b border-white/10 pb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 font-mono text-xs text-ink-muted">
+                      {col.horizon}
+                    </span>
+                    <StatusBadge status={col.badge} />
                   </div>
-                ))}
+                  <h2 className="heading-display text-2xl font-bold text-white">{col.title}</h2>
+                </div>
+
+                <div className="flex-1 space-y-4">
+                  {col.items.map((item) => (
+                    <div
+                      key={item.name}
+                      className={`rounded-inner border border-white/10 border-l-2 ${col.accentBorder} bg-black/75 p-4 transition-colors hover:border-neon/35`}
+                    >
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <span className={`inline-flex items-center gap-1.5 font-mono text-xs ${col.tagColor}`}>
+                          <item.icon className="h-3.5 w-3.5" />
+                          {item.tag}
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-bold text-white">{item.name}</h3>
+                      <p className="mt-1.5 text-sm text-ink-body">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          </SpotlightCard>
+            </SpotlightCard>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
+
+      <SectionDivider className="my-12" />
 
       {/* Bottom CTA Band */}
-      <section className="glass-card mt-14 flex flex-col items-start justify-between gap-6 rounded-card p-8 sm:flex-row sm:items-center">
+      <section className="glass-card flex flex-col items-start justify-between gap-6 rounded-card p-8 sm:flex-row sm:items-center">
         <div>
           <h2 className="heading-display text-xl font-bold text-white">Want to shape what ships next?</h2>
           <p className="mt-1 text-sm text-ink-body">
