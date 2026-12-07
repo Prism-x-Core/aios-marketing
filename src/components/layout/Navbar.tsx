@@ -92,9 +92,9 @@ export function Navbar() {
           <PrismxLogo />
 
           {isAuth ? (
-            <Link href="/" className="font-mono text-xs text-neon hover:underline">
+            <MagneticButton href="/" variant="secondary" size="sm">
               ← Back to home
-            </Link>
+            </MagneticButton>
           ) : (
             <>
               <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">

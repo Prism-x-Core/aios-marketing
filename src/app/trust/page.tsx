@@ -8,8 +8,27 @@ import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
 import { SpotlightCard } from "@/components/fx/SpotlightCard";
 import { ScrambleText } from "@/components/fx/ScrambleText";
 import { SectionDivider } from "@/components/fx/CircuitLine";
-import { ShieldAlert, Lock, EyeOff, OctagonX, Database, ScrollText, Plus } from "lucide-react";
+import { MagneticButton } from "@/components/fx/MagneticButton";
+import {
+  ShieldAlert,
+  Lock,
+  EyeOff,
+  OctagonX,
+  Database,
+  ScrollText,
+  Plus,
+  ArrowLeft,
+  ArrowRight,
+  ShieldCheck,
+} from "lucide-react";
 import { MOTION_EASE } from "@/lib/motion";
+
+const TRUST_PILLARS = [
+  { icon: ShieldCheck, label: "TRUST GATE", value: "Approve / Cancel on Risk" },
+  { icon: EyeOff, label: "SURFACE GUARD", value: "Passwords & Banking Blocked" },
+  { icon: OctagonX, label: "PANIC KILL", value: "Instant Human-Interrupt Yield" },
+  { icon: Database, label: "LOCAL VAULT", value: "SQLite WAL + EV-U01 Redaction" },
+];
 
 const SECURITY_FAQS = [
   {
@@ -36,8 +55,16 @@ export default function TrustPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="max-w-3xl space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <MagneticButton href="/" variant="ghost" size="sm">
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to home
+        </MagneticButton>
         <StatusBadge status="available" />
+      </div>
+
+      <div className="mt-6 max-w-3xl space-y-4">
+        <ScrambleText text="ZERO-TRUST ARCHITECTURE" className="tech-label" />
         <SplitTextReveal
           as="h1"
           text="Trust & Zero-Trust Safety"
@@ -50,10 +77,27 @@ export default function TrustPage() {
         </p>
       </div>
 
-      <section className="glass-card mt-14 grid gap-8 rounded-card p-6 sm:p-8 lg:grid-cols-2 lg:items-center">
+      {/* Trust Pillars Strip */}
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {TRUST_PILLARS.map((p) => (
+          <div key={p.label} className="glass-card flex items-center gap-3 rounded-card px-5 py-4">
+            <p.icon className="h-5 w-5 shrink-0 text-neon" />
+            <div>
+              <p className="font-mono text-xs text-neon">{p.label}</p>
+              <p className="mt-0.5 text-sm font-semibold text-white">{p.value}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Interactive Action Gate Demo */}
+      <section className="glass-card mt-12 grid gap-8 rounded-card border-l-2 border-l-neon p-6 sm:p-8 lg:grid-cols-2 lg:items-center">
         <div className="space-y-4">
-          <ShieldAlert className="h-7 w-7 text-neon" />
-          <h2 className="heading-display text-2xl font-medium">Zero-Trust Action Gates</h2>
+          <div className="inline-flex items-center gap-2 rounded-full border border-neon/35 bg-surface-deep/50 px-3 py-1 font-mono text-xs text-neon">
+            <ShieldAlert className="h-3.5 w-3.5" />
+            INTERACTIVE ACTION GATE
+          </div>
+          <h2 className="heading-display text-2xl font-bold text-white">Zero-Trust Action Gates</h2>
           <p className="text-sm text-ink-body">
             Observe-only and benign local actions run automatically. Destructive commands, file
             writes outside your sandbox, closing unsaved windows, and security changes pause and
@@ -99,8 +143,11 @@ export default function TrustPage() {
       <SectionDivider />
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
-        <SpotlightCard className="p-6">
-          <EyeOff className="h-6 w-6 text-neon" />
+        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs text-neon">SURFACE GUARD</span>
+            <EyeOff className="h-5 w-5 text-neon" />
+          </div>
           <h3 className="mt-4 text-lg font-bold text-white">Blocked Sensitive Surfaces</h3>
           <p className="mt-2 text-sm text-ink-body">
             Password managers (<span className="font-mono text-white">1Password, Bitwarden, KeePass</span>),
@@ -110,8 +157,11 @@ export default function TrustPage() {
           </p>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6">
-          <OctagonX className="h-6 w-6 text-neon" />
+        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs text-neon">LEASE CONTROL</span>
+            <OctagonX className="h-5 w-5 text-neon" />
+          </div>
           <h3 className="mt-4 text-lg font-bold text-white">Human-Interrupt Yield &amp; Panic Kill</h3>
           <p className="mt-2 text-sm text-ink-body">
             Before every <span className="font-mono text-white">SendInput</span> call, Rust re-checks
@@ -120,8 +170,11 @@ export default function TrustPage() {
           </p>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6">
-          <Database className="h-6 w-6 text-neon" />
+        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs text-neon">LOCAL VAULT</span>
+            <Database className="h-5 w-5 text-neon" />
+          </div>
           <h3 className="mt-4 text-lg font-bold text-white">Local Brain Vault</h3>
           <p className="mt-2 text-sm text-ink-body">
             Your personal facts, execution patterns, and memory graph live on your PC in SQLite WAL
@@ -130,8 +183,11 @@ export default function TrustPage() {
           </p>
         </SpotlightCard>
 
-        <SpotlightCard className="p-6">
-          <ScrollText className="h-6 w-6 text-neon" />
+        <SpotlightCard className="border-l-2 border-l-neon/80 p-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs text-neon">AUDIT LEDGER</span>
+            <ScrollText className="h-5 w-5 text-neon" />
+          </div>
           <h3 className="mt-4 text-lg font-bold text-white">Immutable Audit Ledger</h3>
           <p className="mt-2 text-sm text-ink-body">
             Every proposed, confirmed, denied, or executed action is recorded with timestamps,
@@ -181,6 +237,23 @@ export default function TrustPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="glass-card mt-14 flex flex-col items-start justify-between gap-6 rounded-card p-8 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="heading-display text-xl font-bold text-white">Verify the guardrails locally</h2>
+          <p className="mt-1 text-sm text-ink-body">
+            Install the Windows Alpha and inspect ControlTrace logs directly on your workstation.
+          </p>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <MagneticButton href="/download" variant="primary" className="w-full sm:w-auto">
+            Download Windows Alpha <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
+          <MagneticButton href="/faq" variant="secondary" className="w-full sm:w-auto">
+            View Full FAQ
+          </MagneticButton>
         </div>
       </section>
     </div>

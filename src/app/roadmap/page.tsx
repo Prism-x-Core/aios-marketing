@@ -1,4 +1,21 @@
 import { StatusBadge } from "@/components/ui/badge";
+import { SplitTextReveal } from "@/components/fx/SplitTextReveal";
+import { SpotlightCard } from "@/components/fx/SpotlightCard";
+import { MagneticButton } from "@/components/fx/MagneticButton";
+import { ScrambleText } from "@/components/fx/ScrambleText";
+import {
+  CheckCircle2,
+  Cpu,
+  ShieldCheck,
+  Globe,
+  Smartphone,
+  Clock,
+  Layers,
+  Sparkles,
+  Laptop,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 
 export const metadata = {
   title: "Roadmap",
@@ -8,33 +25,86 @@ export const metadata = {
 const COLUMNS = [
   {
     title: "Available Now",
-    horizon: "Now",
+    horizon: "NOW · ALPHA",
     badge: "available" as const,
+    accentBorder: "border-l-neon",
     items: [
-      { name: "Windows Desktop Dual-Surface HUD", desc: "Always-on-top Dynamic Island + Mission Control Hub." },
-      { name: "5-Tier Verified PC Control", desc: "Tier-0 deterministic (<5ms), Rust UIA Ghost Fingers, conditional Set-of-Mark Vision." },
-      { name: "Zero-Trust Guards & Local Brain Vault", desc: "Action gates, sensitive surface blocking, human-interrupt yield, SQLite FTS5 memory." },
-      { name: "Chrome Browser Bridge (MV3)", desc: "Localhost WebSocket tab & DOM RPC with domain blacklist." },
+      {
+        icon: Layers,
+        tag: "HUD",
+        name: "Windows Desktop Dual-Surface HUD",
+        desc: "Always-on-top Dynamic Island overlay + Mission Control Hub.",
+      },
+      {
+        icon: Cpu,
+        tag: "Engine",
+        name: "5-Tier Verified PC Control",
+        desc: "Tier-0 deterministic (<5ms), Rust UIA Ghost Fingers, conditional Set-of-Mark Vision.",
+      },
+      {
+        icon: ShieldCheck,
+        tag: "Trust",
+        name: "Zero-Trust Guards & Local Brain Vault",
+        desc: "Action gates, sensitive surface blocking, human-interrupt yield, SQLite FTS5 memory.",
+      },
+      {
+        icon: Globe,
+        tag: "Browser",
+        name: "Chrome Browser Bridge (MV3)",
+        desc: "Localhost WebSocket tab & DOM RPC with domain blacklist.",
+      },
     ],
   },
   {
     title: "In Development",
-    horizon: "H1",
+    horizon: "H1 2027",
     badge: "in-dev" as const,
+    accentBorder: "border-l-amber-400/75",
     items: [
-      { name: "Unified Device Mesh (P2P)", desc: "Encrypted WebRTC cross-device clipboard, screen teleport, and remote task dispatch." },
-      { name: "Android & iOS Companion Apps", desc: "Android AccessibilityService overlay and iOS ActivityKit Live Activities." },
-      { name: "24/7 Background Agents", desc: "Durable Temporal workflows, inbox/calendar digests, and scheduled automations." },
+      {
+        icon: Globe,
+        tag: "Mesh",
+        name: "Unified Device Mesh (P2P)",
+        desc: "Encrypted WebRTC cross-device clipboard, screen teleport, and remote task dispatch.",
+      },
+      {
+        icon: Smartphone,
+        tag: "Mobile",
+        name: "Android & iOS Companion Apps",
+        desc: "Android AccessibilityService overlay and iOS ActivityKit Live Activities.",
+      },
+      {
+        icon: Clock,
+        tag: "Agents",
+        name: "24/7 Background Agents",
+        desc: "Durable Temporal workflows, inbox/calendar digests, and scheduled automations.",
+      },
     ],
   },
   {
     title: "Planned",
-    horizon: "Later",
+    horizon: "HORIZON",
     badge: "planned" as const,
+    accentBorder: "border-l-white/30",
     items: [
-      { name: "macOS Native Backend", desc: "AXUIElement, CGEvent, and ScreenCaptureKit implementation behind OsAutomation." },
-      { name: "Team Knowledge Graph & Enterprise SSO", desc: "Shared workspace memory, SAML SSO, and centralized policy governance." },
-      { name: "On-Device Fine-Tuned SLM (AIOS-Nano)", desc: "Offline-opt-in local planner for zero-cloud private workflows." },
+      {
+        icon: Laptop,
+        tag: "macOS",
+        name: "macOS Native Backend",
+        desc: "AXUIElement, CGEvent, and ScreenCaptureKit implementation behind OsAutomation.",
+      },
+      {
+        icon: ShieldCheck,
+        tag: "Enterprise",
+        name: "Team Knowledge Graph & Enterprise SSO",
+        desc: "Shared workspace memory, SAML SSO, and centralized policy governance.",
+      },
+      {
+        icon: Sparkles,
+        tag: "Local SLM",
+        name: "On-Device Fine-Tuned SLM (AIOS-Nano)",
+        desc: "Offline-opt-in local planner for zero-cloud private workflows.",
+      },
     ],
   },
 ];
@@ -42,40 +112,107 @@ const COLUMNS = [
 export default function RoadmapPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="max-w-3xl space-y-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-neon">Transparent Engineering</p>
-        <h1 className="heading-display heading-hero font-bold">
-          Product <span className="accent-serif">Roadmap</span>
-        </h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <MagneticButton href="/" variant="ghost" size="sm">
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to home
+        </MagneticButton>
+        <StatusBadge status="available" />
+      </div>
+
+      <div className="mt-6 max-w-3xl space-y-4">
+        <ScrambleText text="TRANSPARENT ENGINEERING" className="tech-label" />
+        <SplitTextReveal
+          as="h1"
+          text="Product Roadmap"
+          accentWord="Roadmap"
+          className="heading-hero"
+        />
         <p className="text-base text-ink-body">
           We separate shipped reality from active work. Windows Desktop + Local PC Control is
           available today; Mesh, mobile companions, and 24/7 agents are actively being built.
         </p>
       </div>
 
-      <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
-        {COLUMNS.map((col) => (
-          <div key={col.title} className="glass-card flex h-full flex-col rounded-card p-6">
-            <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2">
-                <h2 className="heading-display text-lg font-bold">{col.title}</h2>
-                <span className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-xs text-ink-muted">
-                  {col.horizon}
-                </span>
-              </div>
-              <StatusBadge status={col.badge} />
-            </div>
-            <div className="flex-1 space-y-4">
-              {col.items.map((item) => (
-                <div key={item.name} className="rounded-inner border border-white/10 bg-black/70 p-4">
-                  <h3 className="text-sm font-bold text-white">{item.name}</h3>
-                  <p className="mt-1.5 text-sm text-ink-body">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+      {/* Summary Horizon Strip */}
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        <div className="glass-card flex items-center justify-between rounded-card px-5 py-4">
+          <div>
+            <p className="font-mono text-xs text-neon">SHIPPED NOW</p>
+            <p className="mt-0.5 text-sm font-semibold text-white">4 Core Pillars Live</p>
           </div>
+          <CheckCircle2 className="h-5 w-5 text-neon" />
+        </div>
+        <div className="glass-card flex items-center justify-between rounded-card px-5 py-4">
+          <div>
+            <p className="font-mono text-xs text-amber-300">IN PROGRESS</p>
+            <p className="mt-0.5 text-sm font-semibold text-white">3 Mesh &amp; Agent Tracks</p>
+          </div>
+          <Clock className="h-5 w-5 text-amber-300" />
+        </div>
+        <div className="glass-card flex items-center justify-between rounded-card px-5 py-4">
+          <div>
+            <p className="font-mono text-xs text-ink-muted">NEXT HORIZON</p>
+            <p className="mt-0.5 text-sm font-semibold text-white">3 Platform Expansions</p>
+          </div>
+          <Sparkles className="h-5 w-5 text-ink-body" />
+        </div>
+      </div>
+
+      {/* 3 Equal-Height Roadmap Columns */}
+      <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3">
+        {COLUMNS.map((col) => (
+          <SpotlightCard key={col.title} className="h-full p-6">
+            <div className="flex h-full flex-col">
+              <div className="mb-6 space-y-3 border-b border-white/10 pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 font-mono text-xs text-ink-muted">
+                    {col.horizon}
+                  </span>
+                  <StatusBadge status={col.badge} />
+                </div>
+                <h2 className="heading-display text-2xl font-bold text-white">{col.title}</h2>
+              </div>
+
+              <div className="flex-1 space-y-4">
+                {col.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className={`rounded-inner border border-white/10 border-l-2 ${col.accentBorder} bg-black/75 p-4 transition-colors hover:border-neon/35`}
+                  >
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neon">
+                        <item.icon className="h-3.5 w-3.5" />
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold text-white">{item.name}</h3>
+                    <p className="mt-1.5 text-sm text-ink-body">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </SpotlightCard>
         ))}
       </div>
+
+      {/* Bottom CTA Band */}
+      <section className="glass-card mt-14 flex flex-col items-start justify-between gap-6 rounded-card p-8 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="heading-display text-xl font-bold text-white">Want to shape what ships next?</h2>
+          <p className="mt-1 text-sm text-ink-body">
+            Try the Windows Desktop Alpha today or tell us which workflows matter most.
+          </p>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <MagneticButton href="/download" variant="primary" className="w-full sm:w-auto">
+            Download Windows Alpha <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
+          <MagneticButton href="/contact" variant="secondary" className="w-full sm:w-auto">
+            Request a feature
+          </MagneticButton>
+        </div>
+      </section>
     </div>
   );
 }

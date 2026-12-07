@@ -8,9 +8,9 @@ export function StatusBadge({
   className?: string;
 }) {
   const styles = {
-    available: "border-neon/50 bg-surface-deep/70 text-neon shadow-[0_0_12px_rgba(0,255,106,0.2)]",
-    "in-dev": "border-amber-400/40 bg-amber-950/40 text-amber-300",
-    planned: "border-white/15 bg-white/5 text-ink-body",
+    available: "border-neon/60 bg-surface-deep/80 text-neon shadow-[0_0_12px_rgba(0,255,106,0.22)]",
+    "in-dev": "border-amber-400/50 bg-amber-950/50 text-amber-300",
+    planned: "border-white/20 bg-white/5 text-ink-body",
     popular: "border-neon bg-neon text-black font-bold shadow-neon",
   };
   const labels = {
@@ -23,13 +23,14 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-wider",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-xs uppercase tracking-wider",
         styles[status],
         className
       )}
     >
-      {status === "available" && <span className="h-1.5 w-1.5 rounded-full bg-neon animate-pulse" />}
+      {status === "available" && <span className="h-1.5 w-1.5 rounded-full bg-neon" />}
       {status === "in-dev" && <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />}
+      {status === "planned" && <span className="h-1.5 w-1.5 rounded-full bg-ink-muted" />}
       {labels[status]}
     </span>
   );
