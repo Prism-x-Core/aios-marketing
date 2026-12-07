@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, Github, Mail } from "lucide-react";
 import { PrismxLogo } from "@/components/brand/PrismxLogo";
 import { CircuitTraces } from "@/components/brand/CircuitMotifs";
 import { StatusBadge } from "@/components/ui/badge";
@@ -11,6 +12,8 @@ import { Button } from "@/components/ui/button";
 const FOOTER_COLUMNS = [
   {
     title: "Product",
+    accent: "text-neon",
+    dot: "bg-neon",
     links: [
       { label: "Product Overview", href: "/product" },
       { label: "How It Works", href: "/how-it-works" },
@@ -21,6 +24,8 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "Company",
+    accent: "text-sky-300",
+    dot: "bg-sky-300",
     links: [
       { label: "About Prism", href: "/about" },
       { label: "Roadmap", href: "/roadmap" },
@@ -30,6 +35,8 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "Resources",
+    accent: "text-amber-300",
+    dot: "bg-amber-300",
     links: [
       { label: "FAQ", href: "/faq" },
       { label: "Changelog", href: "/changelog" },
@@ -39,6 +46,8 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "Legal",
+    accent: "text-emerald-300",
+    dot: "bg-emerald-300",
     links: [
       { label: "Privacy Policy", href: "/legal/privacy" },
       { label: "Terms of Service", href: "/legal/terms" },
@@ -54,14 +63,20 @@ export function Footer() {
   if (pathname === "/login") return null;
 
   return (
-    <footer className="relative border-t border-neon/20 bg-black pt-14 pb-10">
-      <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden opacity-45">
+    <footer className="relative overflow-hidden border-t border-neon/25 bg-[#030504] pb-10 pt-16">
+      {/* Top gradient hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-neon/70 to-transparent"
+      />
+      <div className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden opacity-35">
         <CircuitTraces />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-6">
-          <div className="space-y-4 lg:col-span-2">
+          {/* Brand + Newsletter Glass Panel */}
+          <div className="glass-card space-y-4 rounded-card border-l-2 border-l-neon p-6 lg:col-span-2">
             <PrismxLogo />
             <p className="max-w-xs text-sm text-ink-body">
               Instant, verified OS control — ambient by design.
@@ -78,36 +93,48 @@ export function Footer() {
                   setEmail("");
                 }
               }}
-              className="mt-4 flex max-w-sm gap-2"
+              className="mt-4 space-y-2"
             >
-              <label htmlFor="footer-newsletter" className="sr-only">
-                Email address for release notes
+              <label htmlFor="footer-newsletter" className="block font-mono text-xs text-ink-muted">
+                RELEASE NOTES &amp; ALPHA DROPS
               </label>
-              <input
-                id="footer-newsletter"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@domain.com"
-                className="h-10 flex-1 rounded-full border border-neon/25 bg-surface-elevated/80 px-4 text-xs text-white placeholder:text-ink-muted focus:border-neon focus:outline-none"
-              />
-              <Button type="submit" size="sm" variant="secondary">
-                {subscribed ? "Joined ✓" : "Notify me"}
-              </Button>
+              <div className="flex gap-2">
+                <input
+                  id="footer-newsletter"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@domain.com"
+                  className="h-10 min-w-0 flex-1 rounded-full border border-neon/25 bg-black/80 px-4 text-xs text-white placeholder:text-ink-muted focus:border-neon focus:outline-none"
+                />
+                <Button type="submit" size="sm" variant="primary">
+                  {subscribed ? "Joined ✓" : "Notify me"}
+                </Button>
+              </div>
+              {subscribed && (
+                <p aria-live="polite" className="text-xs text-neon">
+                  Preview mode: release-note signups are local-only right now.
+                </p>
+              )}
             </form>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title} className="space-y-3">
-              <h3 className="font-display text-xs uppercase tracking-widest text-white">
+            <div key={col.title} className="space-y-3.5 pt-1">
+              <h3 className={`flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest ${col.accent}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${col.dot}`} />
                 {col.title}
               </h3>
-              <ul className="space-y-2 text-sm text-ink-body">
+              <ul className="space-y-2.5 text-sm text-ink-body">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="transition-colors hover:text-neon">
-                      {l.label}
+                    <Link
+                      href={l.href}
+                      className="group inline-flex items-center gap-1 transition-colors hover:text-white"
+                    >
+                      <span>{l.label}</span>
+                      <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-neon group-hover:opacity-100" />
                     </Link>
                   </li>
                 ))}
@@ -118,11 +145,25 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Prism-x-Inc. Windows Desktop + Local PC Control: Available Now (Alpha) · Android/iOS Mesh & 24/7 Agents: In Active Development.
+            © {new Date().getFullYear()} Prism-x-Inc. Windows Desktop + Local PC Control: Available Now (Alpha) · Android/iOS Mesh &amp; 24/7 Agents: In Active Development.
           </p>
-          <div className="flex items-center gap-4 font-mono">
-            <a href="https://github.com/Prism-x-Core" target="_blank" rel="noreferrer" className="hover:text-neon">GitHub</a>
-            <a href="mailto:hello@prismx.ai" className="hover:text-neon">hello@prismx.ai</a>
+          <div className="flex flex-wrap items-center gap-2.5 font-mono">
+            <a
+              href="https://github.com/Prism-x-Core"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1.5 text-white transition hover:border-neon/50 hover:text-neon"
+            >
+              <Github className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+            <a
+              href="mailto:hello@prismx.ai"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1.5 text-white transition hover:border-sky-400/50 hover:text-sky-300"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              hello@prismx.ai
+            </a>
           </div>
         </div>
       </div>

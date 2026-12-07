@@ -77,19 +77,31 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
           scrolled
-            ? "border-b border-neon/20 bg-black/85 backdrop-blur-xl"
-            : "bg-transparent"
+            ? "border-b border-neon/25 bg-black/80 shadow-[0_8px_30px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+            : "border-b border-white/[0.06] bg-black/45 backdrop-blur-md"
         )}
       >
+        {/* Top subtle neon accent hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-neon/50 to-transparent"
+        />
+
         <div
           className={cn(
             "mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-300 sm:px-6 lg:px-8",
             scrolled ? "h-14" : "h-16"
           )}
         >
-          <PrismxLogo />
+          <div className="flex items-center gap-3">
+            <PrismxLogo />
+            <span className="hidden items-center gap-1.5 rounded-full border border-neon/35 bg-surface-deep/60 px-2.5 py-0.5 font-mono text-xs text-neon xl:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-neon" />
+              ALPHA
+            </span>
+          </div>
 
           {isAuth ? (
             <MagneticButton href="/" variant="secondary" size="sm">
@@ -97,32 +109,37 @@ export function Navbar() {
             </MagneticButton>
           ) : (
             <>
-              <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+              <nav
+                aria-label="Main navigation"
+                className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-1 lg:flex"
+              >
                 {NAV_LINKS.map((item) => {
-                  const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                  const active =
+                    pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href));
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "relative py-1 text-sm transition-colors hover:text-neon",
-                        active ? "font-medium text-neon" : "text-ink-body"
+                        "relative rounded-full px-3.5 py-1.5 text-sm transition-colors",
+                        active ? "font-semibold text-black" : "text-ink-body hover:text-white"
                       )}
                     >
-                      {item.label}
                       {active && (
                         <motion.span
-                          layoutId="nav-active-underline"
+                          layoutId="nav-active-pill"
                           transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                          className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-neon"
+                          className="absolute inset-0 rounded-full bg-neon shadow-[0_0_16px_rgba(0,255,106,0.45)]"
                         />
                       )}
+                      <span className="relative z-10">{item.label}</span>
                     </Link>
                   );
                 })}
               </nav>
 
-              <div className="hidden items-center gap-3 lg:flex">
+              <div className="hidden items-center gap-2.5 lg:flex">
                 <MagneticButton href="/login" variant="ghost" size="sm">
                   Log in
                 </MagneticButton>
@@ -138,7 +155,7 @@ export function Navbar() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav-dialog"
                 onClick={() => setMobileOpen((v) => !v)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-neon/30 bg-black/60 text-white lg:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-neon/35 bg-black/75 text-white transition hover:border-neon lg:hidden"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -156,17 +173,25 @@ export function Navbar() {
           aria-label="Mobile Navigation"
           className="fixed inset-0 z-40 flex flex-col justify-between bg-black/95 px-6 pb-10 pt-24 backdrop-blur-2xl lg:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="font-display text-2xl font-medium tracking-tight text-white hover:text-neon"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-inner border px-4 py-3 font-display text-xl font-medium tracking-tight transition",
+                    active
+                      ? "border-neon/60 bg-surface-deep/60 text-neon"
+                      : "border-white/10 bg-white/[0.02] text-white hover:border-neon/35 hover:text-neon"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="flex flex-col gap-3">
             <MagneticButton href="/login" variant="secondary" className="w-full">
